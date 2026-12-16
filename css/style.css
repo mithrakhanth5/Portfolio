@@ -1255,6 +1255,12 @@ body {
 
   .exec-nav {
     height: 64px;
+    max-width: 100vw;
+    overflow: hidden;
+  }
+
+  .nav-inner {
+    gap: 0.5rem;
   }
 
   #scroll-progress-bar {
