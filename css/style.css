@@ -477,25 +477,23 @@ body {
    HERO SECTION
    ========================================================================== */
 .hero-section {
-  min-height: calc(100vh - 20px);
-  display: flex;
-  align-items: center;
-  padding-top: 112px;
+  padding-top: 118px;
   padding-bottom: 4.5rem;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 3.5rem;
-  align-items: center;
+  grid-template-columns: 1fr;
+  max-width: 860px;
+  margin: 0 auto;
+  gap: 2.75rem;
 }
 
 .hero-headline {
-  font-size: 3.4rem;
+  font-size: 3.2rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.12;
   color: var(--text-primary);
   margin-top: 1.25rem;
 }
@@ -511,11 +509,11 @@ body {
 }
 
 .hero-subheadline {
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   color: var(--text-secondary);
   line-height: 1.7;
   margin-top: 1.25rem;
-  max-width: 600px;
+  max-width: 740px;
 }
 
 .hero-value-prop {
