@@ -207,6 +207,30 @@ body {
   gap: 1.5rem;
 }
 
+@media (min-width: 901px) {
+  .nav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .brand-lockup {
+    justify-self: start;
+  }
+
+  .nav-inner > nav {
+    justify-self: center;
+  }
+
+  .nav-actions {
+    justify-self: end;
+  }
+
+  .nav-links {
+    gap: 2.25rem;
+  }
+}
+
 .brand-lockup {
   display: flex;
   align-items: center;
