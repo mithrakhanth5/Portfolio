@@ -523,6 +523,7 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === 'GET' && (path === '/' || path === '/health')) {
     const deep = parsedUrl.searchParams.get('deep') === '1';
+    const notify = parsedUrl.searchParams.get('notify') === '1';
     if (!deep) {
       return sendJson(res, 200, {
         status: 'ok',
@@ -533,10 +534,30 @@ const server = http.createServer(async (req, res) => {
       }, origin);
     }
     const health = await runDependencyHealthCheck({ notifyOnFailure: true });
+    let notified = false;
+    if (notify) {
+      const report = [
+        `Overall: ${health.ok ? 'ALL SYSTEMS OPERATIONAL' : 'DEGRADED'}`,
+        `Website: https://mithran-automation.github.io/`,
+        `Backend: https://portfolio-yncd.onrender.com`,
+        `Sessions Cached: ${sessions.size}`,
+        `Gemini API: ${health.checks.gemini.ok ? 'OK' : 'FAIL'} (${health.checks.gemini.detail})`,
+        `Database Sync: ${health.checks.database.ok ? 'OK' : 'FAIL'} (${health.checks.database.detail})`,
+        `Telegram Bot: ${health.checks.telegram.ok ? 'OK' : 'FAIL'} (${health.checks.telegram.detail})`
+      ].join('\n');
+      // 10-hour cooldown prevents spam while allowing 6 AM & 6 PM IST daily reports
+      notified = await sendTelegramSystemAlert(
+        'daily_status_report',
+        'MITHRAN AUTOMATIONS — DAILY STATUS REPORT',
+        report,
+        10 * 60 * 60 * 1000
+      );
+    }
     return sendJson(res, health.ok ? 200 : 503, {
       status: health.ok ? 'ok' : 'degraded',
       service: 'mithran-website-agent',
       sessionsCached: sessions.size,
+      notified,
       checks: health.checks
     }, origin);
   }

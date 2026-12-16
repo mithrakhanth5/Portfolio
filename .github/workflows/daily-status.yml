@@ -1,0 +1,25 @@
+name: Daily 6 AM & 6 PM IST System Status to Telegram
+
+on:
+  schedule:
+    # 00:30 UTC = 06:00 AM IST | 12:30 UTC = 06:00 PM IST
+    - cron: '30 0,12 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-daily-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake Render backend and trigger Telegram status report
+        run: |
+          for i in 1 2 3; do
+            echo "Attempt $i..."
+            code=$(curl -sS -m 45 -o /tmp/health.json -w "%{http_code}" "https://portfolio-yncd.onrender.com/health?deep=1&notify=1" || echo "000")
+            echo "HTTP $code"
+            cat /tmp/health.json || true
+            if [ "$code" = "200" ] || [ "$code" = "503" ]; then
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
