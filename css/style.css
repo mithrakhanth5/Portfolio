@@ -477,25 +477,38 @@ body {
    HERO SECTION
    ========================================================================== */
 .hero-section {
-  padding-top: 118px;
-  padding-bottom: 4.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 96px;
+  padding-bottom: 4rem;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  max-width: 860px;
-  margin: 0 auto;
-  gap: 2.75rem;
+  width: 100%;
+  gap: 5rem;
+}
+
+@media (min-width: 960px) {
+  .hero-grid > div:first-child {
+    min-height: calc(100vh - 145px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
 }
 
 .hero-headline {
-  font-size: 3.2rem;
+  font-size: 4rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.12;
+  line-height: 1.1;
   color: var(--text-primary);
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
 }
 
 .hero-headline em {
@@ -509,11 +522,11 @@ body {
 }
 
 .hero-subheadline {
-  font-size: 1.08rem;
+  font-size: 1.18rem;
   color: var(--text-secondary);
   line-height: 1.7;
-  margin-top: 1.25rem;
-  max-width: 740px;
+  margin-top: 1.35rem;
+  max-width: 920px;
 }
 
 .hero-value-prop {
