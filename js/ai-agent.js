@@ -2,12 +2,12 @@
  * Mithran Automation — Website AI Consultant Agent
  * Mirrors the Instagram AI Agent architecture:
  * - Multilingual AI Consultant (English, Tamil, Hindi, Malayalam)
- * - Connects to Node.js + Gemini API Server -> Google Sheets + Telegram Bot
+ * - Connects to Backend AI Server -> Google Sheets + Telegram Bot
  * - Falls back cleanly to Simulated Demo mode if backend server URL is not yet deployed
  */
 
 window.MITHRAN_CONFIG = window.MITHRAN_CONFIG || {
-  // Replace with your deployed Node.js backend URL (e.g. Render / Railway / VPS)
+  // Replace with your deployed backend URL (e.g. Render / Railway / VPS)
   AGENT_API_URL: '', // e.g. 'https://mithran-agent-api.onrender.com/api/chat'
   LEAD_API_URL: ''   // e.g. 'https://mithran-agent-api.onrender.com/api/lead'
 };
@@ -136,9 +136,9 @@ function initWebsiteAIAgent() {
       } else if (lower.includes('sheet') || lower.includes('telegram')) {
         reply = 'Every enquiry is logged automatically into Google Sheets with a structured summary and dispatched to your Telegram Bot in real time.';
       } else if (lower.includes('insta') || lower.includes('whatsapp') || lower.includes('dm')) {
-        reply = 'We build official Meta Graph API & WhatsApp assistants in English, Tamil, Hindi, and Malayalam. Share your industry on the Contact page to map your workflow.';
+        reply = 'We build official Instagram & WhatsApp assistants in English, Tamil, Hindi, and Malayalam. Share your industry on the Contact page to map your workflow.';
       } else {
-        reply = 'Mithran can automate that workflow using Gemini AI, n8n, Google Sheets, and Telegram alerts. Visit the Contact page or WhatsApp +91 9342915874 to book a 15-min sync.';
+        reply = 'Mithran can automate that workflow with intelligent routing, Google Sheets sync, and Telegram alerts. Visit the Contact page or WhatsApp +91 9342915874 to book a 15-min sync.';
       }
       history.push({ role: 'model', text: reply });
       appendMsg('bot', reply);

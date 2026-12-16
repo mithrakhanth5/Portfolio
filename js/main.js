@@ -107,7 +107,7 @@ function initArchitectureVisualizer() {
 
   const stepOutputs = {
     '1': 'Inbound Website, Instagram, or WhatsApp message captured via API webhook (EN / TA / HI / ML).',
-    '2': 'Gemini AI Engine identifies business intent, replies naturally, and collects name, industry, and opt-in.',
+    '2': 'AI Engine identifies business intent, replies naturally, and collects name, industry, and opt-in.',
     '3': 'Qualified lead row appended automatically to Google Sheets CRM with a concise owner summary.',
     '4': 'Instant Telegram Bot alert dispatched to the owner alongside a policy-compliant WhatsApp follow-up link.'
   };
@@ -210,7 +210,7 @@ function initIndustryBlueprints() {
       sector: 'IT, SaaS & Digital Agencies (Bengaluru · Chennai · Hyderabad)',
       tag: 'TECH & B2B SERVICES',
       challenge: 'Slow inbound lead qualification, manual onboarding checklists, and disconnected CRM/Slack/Telegram client notifications.',
-      architecture: 'AI-powered website & social lead qualifier integrated with n8n, REST APIs, automated onboarding forms, and instant Telegram/CRM sync.',
+      architecture: 'AI-powered website & social lead qualifier integrated with automated workflows, REST APIs, automated onboarding forms, and instant Telegram/CRM sync.',
       outcome: 'Zero missed inbound leads and streamlined client onboarding pipelines.'
     },
     logistics: {
@@ -279,7 +279,7 @@ function initDiscoveryForm() {
       source: 'Website Discovery Form'
     };
 
-    // If backend LEAD_API_URL is configured, send to Node.js Server -> Google Sheets + Telegram Bot
+    // If backend LEAD_API_URL is configured, send to Backend Server -> Google Sheets + Telegram Bot
     if (window.MITHRAN_CONFIG && window.MITHRAN_CONFIG.LEAD_API_URL) {
       try {
         await fetch(window.MITHRAN_CONFIG.LEAD_API_URL, {
