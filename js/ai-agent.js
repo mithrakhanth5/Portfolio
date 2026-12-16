@@ -114,6 +114,7 @@ function initWebsiteAIAgent() {
     div.textContent = text;
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
+    return div;
   }
 
   async function sendMessage(text) {
@@ -121,6 +122,8 @@ function initWebsiteAIAgent() {
     history.push({ role: 'user', text });
 
     if (isLiveServer) {
+      const typingEl = appendMsg('bot', 'Thinking...');
+      typingEl.style.opacity = '0.65';
       try {
         const res = await fetch(window.MITHRAN_CONFIG.AGENT_API_URL, {
           method: 'POST',
@@ -130,10 +133,12 @@ function initWebsiteAIAgent() {
         if (!res.ok) throw new Error('Agent API error');
         const data = await res.json();
         const reply = data.reply || 'Thank you! Please share your WhatsApp number or email for a 15-min Google Meet.';
+        typingEl.remove();
         history.push({ role: 'model', text: reply });
         appendMsg('bot', reply);
         return;
       } catch (err) {
+        typingEl.remove();
         console.warn('Live AI Agent unreachable, falling back to Simulated Demo:', err);
       }
     }
