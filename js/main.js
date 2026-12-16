@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. Dark / Light Reader Theme Toggle
+   1. White Primary / Soft Dark Slate Theme Toggle
    ========================================================================== */
 function initThemeToggle() {
   const toggleBtn = document.getElementById('theme-toggle-btn');
@@ -20,28 +20,28 @@ function initThemeToggle() {
   const moonIcon = document.getElementById('icon-moon');
   const root = document.documentElement;
 
-  const savedTheme = localStorage.getItem('mithran_theme') || 'dark';
+  const savedTheme = localStorage.getItem('mithran_theme_v2') || 'light';
   applyTheme(savedTheme);
 
   function applyTheme(theme) {
-    if (theme === 'light') {
-      root.setAttribute('data-theme', 'light');
-      if (sunIcon) sunIcon.style.display = 'none';
-      if (moonIcon) moonIcon.style.display = 'block';
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      if (sunIcon) sunIcon.style.display = 'block';
+      if (moonIcon) moonIcon.style.display = 'none';
       if (window.automationScene) window.automationScene.setTheme(true);
     } else {
       root.removeAttribute('data-theme');
-      if (sunIcon) sunIcon.style.display = 'block';
-      if (moonIcon) moonIcon.style.display = 'none';
+      if (sunIcon) sunIcon.style.display = 'none';
+      if (moonIcon) moonIcon.style.display = 'block';
       if (window.automationScene) window.automationScene.setTheme(false);
     }
   }
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
-      const isLight = root.getAttribute('data-theme') === 'light';
-      const nextTheme = isLight ? 'dark' : 'light';
-      localStorage.setItem('mithran_theme', nextTheme);
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const nextTheme = isDark ? 'light' : 'dark';
+      localStorage.setItem('mithran_theme_v2', nextTheme);
       applyTheme(nextTheme);
     });
   }

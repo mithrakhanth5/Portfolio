@@ -7,25 +7,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Electric Cyan-Blue Dark Theme (Matches Brand Image) */
-  --bg-canvas: #000000;
-  --bg-surface: #070B14;
-  --bg-surface-elevated: #0C1322;
-  --bg-nav: rgba(0, 0, 0, 0.85);
-  --border-subtle: rgba(56, 189, 248, 0.16);
-  --border-strong: rgba(0, 136, 255, 0.55);
+  /* White Primary Executive Theme (Default) */
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --bg-surface-elevated: #F1F5F9;
+  --bg-nav: rgba(255, 255, 255, 0.9);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(2, 132, 199, 0.4);
 
-  --accent-cyan: #38BDF8;
-  --accent-blue: #0088FF;
-  --accent-gradient: linear-gradient(90deg, #38BDF8 0%, #0088FF 100%);
-  --accent-dim: rgba(0, 136, 255, 0.12);
-  --accent-glow: rgba(0, 168, 255, 0.35);
-  --accent-whatsapp: #25D366;
-  --accent-whatsapp-dim: rgba(37, 211, 102, 0.12);
+  --accent-cyan: #0284C7;
+  --accent-blue: #0077FF;
+  --accent-gradient: linear-gradient(90deg, #0284C7 0%, #0077FF 100%);
+  --accent-dim: rgba(2, 132, 199, 0.08);
+  --accent-glow: rgba(0, 119, 255, 0.22);
+  --accent-whatsapp: #16A34A;
+  --accent-whatsapp-dim: rgba(22, 163, 74, 0.1);
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
   --text-dim: #64748B;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -37,29 +37,31 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
   --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-card: 0 12px 36px -8px rgba(0, 136, 255, 0.14);
+  --shadow-card: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
 }
 
-/* Optional Light Reader Mode */
-[data-theme="light"] {
-  --bg-canvas: #F8FAFC;
-  --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #F1F5F9;
-  --bg-nav: rgba(248, 250, 252, 0.9);
-  --border-subtle: rgba(2, 132, 199, 0.16);
-  --border-strong: rgba(2, 132, 199, 0.45);
+/* Soft Dark Slate Theme (Subtle contrast from White Primary) */
+[data-theme="dark"] {
+  --bg-canvas: #111827;
+  --bg-surface: #182235;
+  --bg-surface-elevated: #1E293B;
+  --bg-nav: rgba(17, 24, 39, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(56, 189, 248, 0.45);
 
-  --accent-cyan: #0284C7;
-  --accent-blue: #0369A1;
-  --accent-gradient: linear-gradient(90deg, #0284C7 0%, #1D4ED8 100%);
-  --accent-dim: rgba(2, 132, 199, 0.08);
-  --accent-glow: rgba(2, 132, 199, 0.2);
+  --accent-cyan: #38BDF8;
+  --accent-blue: #0088FF;
+  --accent-gradient: linear-gradient(90deg, #38BDF8 0%, #0088FF 100%);
+  --accent-dim: rgba(56, 189, 248, 0.12);
+  --accent-glow: rgba(0, 136, 255, 0.32);
+  --accent-whatsapp: #25D366;
+  --accent-whatsapp-dim: rgba(37, 211, 102, 0.12);
 
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #475569;
-  --text-dim: #64748B;
-  --shadow-card: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+  --text-primary: #FFFFFF;
+  --text-secondary: #E2E8F0;
+  --text-muted: #CBD5E1;
+  --text-dim: #94A3B8;
+  --shadow-card: 0 14px 36px -8px rgba(0, 0, 0, 0.4);
 }
 
 *, *::before, *::after {
@@ -90,7 +92,7 @@ body {
 .page-transition-curtain {
   position: fixed;
   inset: 0;
-  background: #000000;
+  background: var(--bg-canvas);
   z-index: 99999;
   pointer-events: none;
   display: flex;
@@ -126,11 +128,11 @@ body {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.78;
+  opacity: 0.3;
 }
 
-[data-theme="light"] #webgl-canvas-container {
-  opacity: 0.22;
+[data-theme="dark"] #webgl-canvas-container {
+  opacity: 0.65;
 }
 
 /* Top Reading Progress Bar */

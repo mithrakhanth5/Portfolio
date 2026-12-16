@@ -14,10 +14,10 @@ class AutomationMeshScene {
     this.scrollProgress = 0;
 
     this.colors = {
-      cyan: 0x38BDF8,
-      blue: 0x0088FF,
-      fogDark: 0x000000,
-      fogLight: 0xF8FAFC
+      cyan: 0x0284C7,
+      blue: 0x0077FF,
+      fogLight: 0xFFFFFF,
+      fogDark: 0x111827
     };
 
     this.init();
@@ -30,7 +30,7 @@ class AutomationMeshScene {
 
   init() {
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(this.colors.fogDark, 0.025);
+    this.scene.fog = new THREE.FogExp2(this.colors.fogLight, 0.022);
 
     this.camera = new THREE.PerspectiveCamera(45, this.width / this.height, 0.1, 100);
     this.camera.position.set(0, 0.5, 18);
@@ -140,10 +140,10 @@ class AutomationMeshScene {
     this.scene.add(this.particles);
   }
 
-  setTheme(isLight) {
+  setTheme(isDark) {
     if (!this.scene) return;
-    this.scene.fog.color.setHex(isLight ? this.colors.fogLight : this.colors.fogDark);
-    if (this.lineMat) this.lineMat.opacity = isLight ? 0.22 : 0.2;
+    this.scene.fog.color.setHex(isDark ? this.colors.fogDark : this.colors.fogLight);
+    if (this.lineMat) this.lineMat.opacity = isDark ? 0.22 : 0.28;
   }
 
   bindEvents() {
