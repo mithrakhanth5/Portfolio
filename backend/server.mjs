@@ -15,7 +15,7 @@ import { URL } from 'node:url';
 const PORT = Number(process.env.PORT || 3001);
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const SHEET2_URL = process.env.GOOGLE_SHEET2_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbxH1x8aQCMk90FpFlaNgZHl4iFejPvn_k65LWheYfK5pZUh2I-BzDkBKaOi070-VrLXOw/exec';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
@@ -192,20 +192,9 @@ async function sendTelegramAlert(leadRecord, headerLabel = 'NEW WEBSITE LEAD') {
   }
 }
 
-async function callGemini(department, history, userMessage, previousInteractionId = null) {
-  if (!GEMINI_API_KEY) {
-    throw new Error('GEMINI_API_KEY not configured');
-  }
-
-  // Build input: use previous_interaction_id when available, or include recent history context
-  let inputText = userMessage;
-  if (!previousInteractionId && history.length > 0) {
-    const recent = history.slice(-6).map(m => `${m.role === 'model' ? 'Assistant' : 'User'}: ${m.text}`).join('\n');
-    inputText = `Recent conversation:\n${recent}\n\nUser: ${userMessage}`;
-  }
-
+async function invokeInteractionsModel(modelName, department, inputText, previousInteractionId) {
   const payload = {
-    model: GEMINI_MODEL,
+    model: modelName,
     system_instruction: buildSystemPrompt(department),
     input: inputText
   };
@@ -219,23 +208,58 @@ async function callGemini(department, history, userMessage, previousInteractionI
       'Content-Type': 'application/json',
       'x-goog-api-key': GEMINI_API_KEY
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(12000)
   });
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`Gemini Interactions HTTP ${res.status}: ${errText}`);
+    throw new Error(`Gemini Interactions (${modelName}) HTTP ${res.status}: ${errText}`);
   }
 
   const data = await res.json();
-  const outputs = Array.isArray(data?.outputs) ? data.outputs : [];
-  const textOutput = [...outputs].reverse().find(o => o && typeof o.text === 'string');
-  const replyText = textOutput?.text || 'Thank you! Please share your WhatsApp number or email to schedule a 15-min Google Meet.';
+
+  // Extract text from v1beta/interactions `steps` (type: 'model_output') or fallback `outputs`
+  let replyText = '';
+  if (Array.isArray(data?.steps)) {
+    const modelSteps = data.steps.filter(s => s && s.type === 'model_output' && Array.isArray(s.content));
+    const lastStep = modelSteps[modelSteps.length - 1];
+    if (lastStep) {
+      const textParts = lastStep.content.filter(c => c && typeof c.text === 'string').map(c => c.text);
+      replyText = textParts.join('\n').trim();
+    }
+  }
+  if (!replyText && Array.isArray(data?.outputs)) {
+    const textOutput = [...data.outputs].reverse().find(o => o && typeof o.text === 'string');
+    replyText = textOutput?.text || '';
+  }
 
   return {
-    text: replyText,
+    text: replyText || 'Thank you! Please share your WhatsApp number or email to schedule a 15-min Google Meet.',
     interactionId: data?.id || null
   };
+}
+
+async function callGemini(department, history, userMessage, previousInteractionId = null) {
+  if (!GEMINI_API_KEY) {
+    throw new Error('GEMINI_API_KEY not configured');
+  }
+
+  let inputText = userMessage;
+  if (!previousInteractionId && history.length > 0) {
+    const recent = history.slice(-6).map(m => `${m.role === 'model' ? 'Assistant' : 'User'}: ${m.text}`).join('\n');
+    inputText = `Recent conversation:\n${recent}\n\nUser: ${userMessage}`;
+  }
+
+  try {
+    return await invokeInteractionsModel(GEMINI_MODEL, department, inputText, previousInteractionId);
+  } catch (err) {
+    if (GEMINI_MODEL !== 'gemini-3.5-flash-lite') {
+      console.warn(`Primary model ${GEMINI_MODEL} failed (${err.message}); falling back to gemini-3.5-flash-lite`);
+      return await invokeInteractionsModel('gemini-3.5-flash-lite', department, inputText, null);
+    }
+    throw err;
+  }
 }
 
 function sendJson(res, statusCode, payload, originHeader) {

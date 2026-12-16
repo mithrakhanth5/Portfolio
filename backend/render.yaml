@@ -11,7 +11,7 @@ services:
       - key: ALLOWED_ORIGIN
         value: https://mithrakhanth5.github.io
       - key: GEMINI_MODEL
-        value: gemini-4-hydrogen
+        value: gemini-3.5-flash-lite
       - key: GEMINI_API_KEY
         sync: false
       - key: GOOGLE_SHEET2_WEBHOOK_URL
