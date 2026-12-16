@@ -35,7 +35,7 @@ function initWebsiteAIAgent() {
 
       <div id="ai-widget-messages" class="ai-widget-messages">
         <div class="ai-msg bot">
-          Vanakkam! I'm Mithran's AI Automation Assistant. Tell me what manual process you want to automate (Instagram/WhatsApp DMs, Excel/Sheets, or order tracking) in English, Tamil, Hindi, or Malayalam.
+          Hi, I'm Mithran's automation assistant. Which workflow are you looking to automate—Instagram/WhatsApp DMs, Google Sheets tracking, or order updates?
         </div>
       </div>
 
@@ -132,13 +132,13 @@ function initWebsiteAIAgent() {
       const lower = text.toLowerCase();
       let reply = '';
       if (lower.includes('book') || lower.includes('meet') || lower.includes('sync')) {
-        reply = '[Simulated Demo] Great! You can book a 15-Min Google Meet on the Contact page or message +91 9342915874 directly on WhatsApp.';
+        reply = 'You can book a 15-Min Google Meet on the Contact page or message +91 9342915874 directly on WhatsApp.';
       } else if (lower.includes('sheet') || lower.includes('telegram')) {
-        reply = '[Simulated Demo] Our pipeline captures every lead automatically into Google Sheets with a structured summary and sends an instant alert to your Telegram Bot.';
+        reply = 'Every enquiry is logged automatically into Google Sheets with a structured summary and dispatched to your Telegram Bot in real time.';
       } else if (lower.includes('insta') || lower.includes('whatsapp') || lower.includes('dm')) {
-        reply = '[Simulated Demo] We build official Meta Graph API & WhatsApp AI consultants in English, Tamil, Hindi, and Malayalam. Share your industry on the Contact page to get a custom blueprint!';
+        reply = 'We build official Meta Graph API & WhatsApp assistants in English, Tamil, Hindi, and Malayalam. Share your industry on the Contact page to map your workflow.';
       } else {
-        reply = '[Simulated Demo] Got it! Mithran can automate that workflow using Gemini AI, n8n, Google Sheets, and Telegram alerts. Visit the Contact page or WhatsApp +91 9342915874 to schedule a 15-min discovery sync.';
+        reply = 'Mithran can automate that workflow using Gemini AI, n8n, Google Sheets, and Telegram alerts. Visit the Contact page or WhatsApp +91 9342915874 to book a 15-min sync.';
       }
       history.push({ role: 'model', text: reply });
       appendMsg('bot', reply);
