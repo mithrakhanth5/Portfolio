@@ -7,9 +7,14 @@
  */
 
 window.MITHRAN_CONFIG = window.MITHRAN_CONFIG || {
-  // Replace with your deployed backend URL (e.g. Render / Railway / VPS)
-  AGENT_API_URL: '', // e.g. 'https://mithran-agent-api.onrender.com/api/chat'
-  LEAD_API_URL: ''   // e.g. 'https://mithran-agent-api.onrender.com/api/lead'
+  // Paste your deployed Render URL here (e.g. 'https://mithran-website-agent.onrender.com')
+  RENDER_API_BASE: '',
+  get AGENT_API_URL() {
+    return this.RENDER_API_BASE ? `${this.RENDER_API_BASE.replace(/\/$/, '')}/api/chat` : '';
+  },
+  get LEAD_API_URL() {
+    return this.RENDER_API_BASE ? `${this.RENDER_API_BASE.replace(/\/$/, '')}/api/lead` : '';
+  }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -42,6 +47,7 @@ function initWebsiteAIAgent() {
       <div class="ai-quick-chips">
         <button type="button" class="ai-chip" data-prompt="Automate Instagram & WhatsApp DMs">IG / WhatsApp Bot</button>
         <button type="button" class="ai-chip" data-prompt="Sync leads to Google Sheets & Telegram">Sheets + Telegram</button>
+        <button type="button" class="ai-chip" data-prompt="Tell me about the DataDrone Cybersecurity Workshop">Cyber Workshop</button>
         <button type="button" class="ai-chip" data-prompt="Book a 15-min Google Meet">Book 15-Min Sync</button>
       </div>
 
@@ -68,6 +74,12 @@ function initWebsiteAIAgent() {
     modeLabel.textContent = isLiveServer
       ? 'LIVE AGENT · SHEETS + TELEGRAM'
       : 'SIMULATED DEMO · EN / TA / HI / ML';
+  }
+
+  let sessionId = localStorage.getItem('mithran_web_session_id');
+  if (!sessionId) {
+    sessionId = 'web_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    localStorage.setItem('mithran_web_session_id', sessionId);
   }
 
   const history = [];
@@ -114,7 +126,7 @@ function initWebsiteAIAgent() {
         const res = await fetch(window.MITHRAN_CONFIG.AGENT_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, history })
+          body: JSON.stringify({ sessionId, message: text, history })
         });
         if (!res.ok) throw new Error('Agent API error');
         const data = await res.json();
@@ -131,7 +143,9 @@ function initWebsiteAIAgent() {
     setTimeout(() => {
       const lower = text.toLowerCase();
       let reply = '';
-      if (lower.includes('book') || lower.includes('meet') || lower.includes('sync')) {
+      if (lower.includes('cyber') || lower.includes('workshop') || lower.includes('qualys') || lower.includes('datadrone')) {
+        reply = 'DataDrone 100-Day Qualys Certified Cybersecurity Expert Program ($150 all-inclusive): includes hands-on sandbox, 19 Qualys certifications, 1,341 practice questions, and a work-experience letter. Message +91 9342915874 on WhatsApp to register!';
+      } else if (lower.includes('book') || lower.includes('meet') || lower.includes('sync')) {
         reply = 'You can book a 15-Min Google Meet on the Contact page or message +91 9342915874 directly on WhatsApp.';
       } else if (lower.includes('sheet') || lower.includes('telegram')) {
         reply = 'Every enquiry is logged automatically into Google Sheets with a structured summary and dispatched to your Telegram Bot in real time.';

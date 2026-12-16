@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: mithran-website-agent
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: "echo Zero-dependency Node.js build"
+    startCommand: "node server.mjs"
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGIN
+        value: https://mithrakhanth5.github.io
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_SHEET2_WEBHOOK_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: DATADRONE_FORM_URL
+        sync: false
