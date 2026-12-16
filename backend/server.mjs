@@ -22,8 +22,99 @@ const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
 const DATADRONE_FORM_URL = process.env.DATADRONE_FORM_URL || 'https://docs.google.com/forms/d/e/1FAIpQLSdBuwBW55-RRs-RecVp9oAX8KOQh5H7xYlKcaMXjkRrMFaQ7Q/viewform?usp=header';
 
-// In-memory lead/session store hydrated from Sheet2
+// In-memory lead/session store hydrated from Sheet2 (capped to prevent unbounded growth)
 const sessions = new Map();
+const MAX_SESSIONS = 2000;
+
+// Sliding-window rate limiter & alert cooldown tracking
+const rateBuckets = new Map();
+const alertCooldowns = new Map();
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 25;
+
+function redactSecrets(str = '') {
+  let out = String(str);
+  if (GEMINI_API_KEY) out = out.split(GEMINI_API_KEY).join('[REDACTED_GEMINI_KEY]');
+  if (TELEGRAM_BOT_TOKEN) out = out.split(TELEGRAM_BOT_TOKEN).join('[REDACTED_TG_TOKEN]');
+  return out;
+}
+
+function sanitizeText(val, maxLen = 500) {
+  return String(val ?? '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const bucket = (rateBuckets.get(ip) || []).filter(ts => now - ts < RATE_LIMIT_WINDOW_MS);
+  bucket.push(now);
+  rateBuckets.set(ip, bucket);
+  if (rateBuckets.size > 5000) {
+    const firstKey = rateBuckets.keys().next().value;
+    if (firstKey) rateBuckets.delete(firstKey);
+  }
+  return bucket.length <= RATE_LIMIT_MAX_REQUESTS;
+}
+
+function isOriginAllowed(originHeader) {
+  if (!originHeader) return true; // non-browser / health check / curl
+  try {
+    const u = new URL(originHeader);
+    if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return true;
+  } catch {
+    return false;
+  }
+  const allowedList = new Set([
+    'https://mithran-automation.github.io',
+    'https://mithrakhanth5.github.io'
+  ]);
+  if (ALLOWED_ORIGIN && ALLOWED_ORIGIN !== '*') {
+    allowedList.add(ALLOWED_ORIGIN.replace(/\/$/, ''));
+  }
+  return allowedList.has(originHeader.replace(/\/$/, ''));
+}
+
+function istTimestamp() {
+  return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true });
+}
+
+async function sendTelegramSystemAlert(alertKey, title, details, cooldownMs = 5 * 60 * 1000) {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return false;
+  const now = Date.now();
+  const lastSent = alertCooldowns.get(alertKey) || 0;
+  if (cooldownMs > 0 && now - lastSent < cooldownMs) return false;
+  alertCooldowns.set(alertKey, now);
+
+  const text = [
+    title,
+    '--------------------------------',
+    `Time (IST): ${istTimestamp()}`,
+    redactSecrets(details)
+  ].join('\n').slice(0, 3800);
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text }),
+      signal: AbortSignal.timeout(8000)
+    });
+    return res.ok;
+  } catch (err) {
+    console.error('Telegram system alert failed:', redactSecrets(err.message));
+    return false;
+  }
+}
 
 const CYBER_KEYWORDS = [
   'cyber', 'cybersecurity', 'qualys', 'datadrone', 'workshop',
@@ -125,20 +216,41 @@ async function syncToSheet2(leadRecord) {
     const res = await fetch(SHEET2_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(leadRecord)
+      body: JSON.stringify(leadRecord),
+      signal: AbortSignal.timeout(10000)
     });
-    return res.ok;
+    if (!res.ok) {
+      await sendTelegramSystemAlert(
+        'sheet2_sync_http',
+        '[API FAILURE ALERT] Database Sync Error',
+        `Endpoint: Sheet2 Webhook POST\nHTTP Status: ${res.status}\nLead ID: ${leadRecord.leadId || 'N/A'}`
+      );
+      return false;
+    }
+    return true;
   } catch (err) {
-    console.error('Sheet2 sync error:', err.message);
+    console.error('Sheet2 sync error:', redactSecrets(err.message));
+    await sendTelegramSystemAlert(
+      'sheet2_sync_err',
+      '[API FAILURE ALERT] Database Sync Exception',
+      `Endpoint: Sheet2 Webhook POST\nError: ${err.message}\nLead ID: ${leadRecord.leadId || 'N/A'}`
+    );
     return false;
   }
 }
 
 async function hydrateFromGoogleSheet() {
-  if (!SHEET2_URL) return;
+  if (!SHEET2_URL) return false;
   try {
-    const res = await fetch(SHEET2_URL, { method: 'GET' });
-    if (!res.ok) return;
+    const res = await fetch(SHEET2_URL, { method: 'GET', signal: AbortSignal.timeout(10000) });
+    if (!res.ok) {
+      await sendTelegramSystemAlert(
+        'sheet2_hydrate_http',
+        '[API FAILURE ALERT] Startup Hydration Failed',
+        `Endpoint: Sheet2 Webhook GET\nHTTP Status: ${res.status}`
+      );
+      return false;
+    }
     const data = await res.json();
     if (Array.isArray(data.rows)) {
       for (const row of data.rows) {
@@ -159,8 +271,15 @@ async function hydrateFromGoogleSheet() {
       }
       console.log(`Hydrated ${sessions.size} website sessions from Sheet2.`);
     }
+    return true;
   } catch (err) {
-    console.warn('Sheet2 hydration skipped:', err.message);
+    console.warn('Sheet2 hydration skipped:', redactSecrets(err.message));
+    await sendTelegramSystemAlert(
+      'sheet2_hydrate_err',
+      '[API FAILURE ALERT] Startup Hydration Exception',
+      `Endpoint: Sheet2 Webhook GET\nError: ${err.message}`
+    );
+    return false;
   }
 }
 
@@ -277,20 +396,20 @@ async function callGemini(department, history, userMessage, previousInteractionI
 }
 
 function sendJson(res, statusCode, payload, originHeader) {
-  const allowedList = [
-    'https://mithran-automation.github.io',
-    'https://mithrakhanth5.github.io',
-    ALLOWED_ORIGIN
-  ];
-  let allowOrigin = ALLOWED_ORIGIN === '*' ? '*' : 'https://mithran-automation.github.io';
-  if (originHeader && (originHeader.includes('localhost') || allowedList.includes(originHeader))) {
+  let allowOrigin = 'https://mithran-automation.github.io';
+  if (originHeader && isOriginAllowed(originHeader)) {
     allowOrigin = originHeader;
   }
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type'
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Vary': 'Origin',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Cache-Control': 'no-store'
   });
   res.end(JSON.stringify(payload));
 }
@@ -316,30 +435,135 @@ function readBody(req) {
   });
 }
 
+async function runDependencyHealthCheck({ notifyOnFailure = true } = {}) {
+  const checks = {
+    gemini: { ok: false, detail: 'not checked' },
+    database: { ok: false, detail: 'not checked' },
+    telegram: { ok: false, detail: 'not checked' }
+  };
+
+  // 1. Check Gemini API connectivity
+  if (!GEMINI_API_KEY) {
+    checks.gemini = { ok: false, detail: 'GEMINI_API_KEY missing' };
+  } else {
+    try {
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+        method: 'GET',
+        headers: { 'x-goog-api-key': GEMINI_API_KEY },
+        signal: AbortSignal.timeout(8000)
+      });
+      checks.gemini = res.ok
+        ? { ok: true, detail: `HTTP ${res.status}` }
+        : { ok: false, detail: `HTTP ${res.status}` };
+    } catch (err) {
+      checks.gemini = { ok: false, detail: redactSecrets(err.message) };
+    }
+  }
+
+  // 2. Check Sheet2 Webhook connectivity
+  if (!SHEET2_URL) {
+    checks.database = { ok: false, detail: 'GOOGLE_SHEET2_WEBHOOK_URL missing' };
+  } else {
+    try {
+      const res = await fetch(SHEET2_URL, { method: 'GET', signal: AbortSignal.timeout(8000) });
+      checks.database = res.ok
+        ? { ok: true, detail: `HTTP ${res.status}` }
+        : { ok: false, detail: `HTTP ${res.status}` };
+    } catch (err) {
+      checks.database = { ok: false, detail: redactSecrets(err.message) };
+    }
+  }
+
+  // 3. Check Telegram Bot connectivity
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    checks.telegram = { ok: false, detail: 'Telegram credentials missing' };
+  } else {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe`, {
+        method: 'GET',
+        signal: AbortSignal.timeout(8000)
+      });
+      checks.telegram = res.ok
+        ? { ok: true, detail: `HTTP ${res.status}` }
+        : { ok: false, detail: `HTTP ${res.status}` };
+    } catch (err) {
+      checks.telegram = { ok: false, detail: redactSecrets(err.message) };
+    }
+  }
+
+  const failures = Object.entries(checks)
+    .filter(([, v]) => !v.ok)
+    .map(([k, v]) => `${k}: ${v.detail}`);
+
+  if (notifyOnFailure && failures.length > 0 && checks.telegram.ok) {
+    await sendTelegramSystemAlert(
+      'health_check_failure',
+      '[API FAILURE ALERT] Dependency Health Check Failed',
+      `Failed Checks:\n- ${failures.join('\n- ')}`
+    );
+  }
+
+  return {
+    ok: failures.length === 0,
+    checks
+  };
+}
+
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
   const path = parsedUrl.pathname;
 
   if (req.method === 'OPTIONS') {
+    if (!isOriginAllowed(origin)) {
+      return sendJson(res, 403, { error: 'Origin not allowed' }, origin);
+    }
     return sendJson(res, 204, {}, origin);
   }
 
   if (req.method === 'GET' && (path === '/' || path === '/health')) {
-    return sendJson(res, 200, {
-      status: 'ok',
+    const deep = parsedUrl.searchParams.get('deep') === '1';
+    if (!deep) {
+      return sendJson(res, 200, {
+        status: 'ok',
+        service: 'mithran-website-agent',
+        sessionsCached: sessions.size,
+        security: 'cors+ratelimit+headers',
+        uptimeSec: Math.round(process.uptime())
+      }, origin);
+    }
+    const health = await runDependencyHealthCheck({ notifyOnFailure: true });
+    return sendJson(res, health.ok ? 200 : 503, {
+      status: health.ok ? 'ok' : 'degraded',
       service: 'mithran-website-agent',
-      targetSheet: 'Sheet2',
-      sessionsCached: sessions.size
+      sessionsCached: sessions.size,
+      checks: health.checks
     }, origin);
+  }
+
+  // Enforce allowed browser origin and rate limit on mutating API routes
+  if (req.method === 'POST' && (path === '/api/chat' || path === '/api/lead')) {
+    if (!isOriginAllowed(origin)) {
+      return sendJson(res, 403, { error: 'Origin not allowed' }, origin);
+    }
+    const clientIp = getClientIp(req);
+    if (!checkRateLimit(clientIp)) {
+      await sendTelegramSystemAlert(
+        `ratelimit_${clientIp}`,
+        '[SECURITY ALERT] Rate Limit Triggered',
+        `Route: ${path}\nClient IP: ${clientIp}\nLimit: ${RATE_LIMIT_MAX_REQUESTS} req/min`
+      );
+      return sendJson(res, 429, { error: 'Too many requests. Please wait a minute and try again.' }, origin);
+    }
   }
 
   // POST /api/chat — Dual-Department Website AI Consultant
   if (req.method === 'POST' && path === '/api/chat') {
     try {
       const body = await readBody(req);
-      const message = String(body.message || '').trim();
-      const sessionId = String(body.sessionId || `web_${Date.now()}`);
+      const message = sanitizeText(body.message, 2000);
+      const rawSession = sanitizeText(body.sessionId || '', 64).replace(/[^a-zA-Z0-9_-]/g, '');
+      const sessionId = rawSession || `web_${Date.now()}`;
       if (!message) return sendJson(res, 400, { error: 'message is required' }, origin);
 
       let state = sessions.get(sessionId) || {
@@ -393,13 +617,13 @@ const server = http.createServer(async (req, res) => {
           source: 'Website AI Consultant',
           department: (leadJson && leadJson.department) || state.department,
           stage: state.formFilled ? 'FORM_COMPLETED' : ((leadJson && leadJson.stage) || 'QUALIFIED_LEAD'),
-          name: (leadJson && leadJson.name) || '',
-          company: (leadJson && leadJson.company) || '',
-          industry: (leadJson && leadJson.industry) || '',
-          language: (leadJson && leadJson.language) || 'English',
-          contact: (leadJson && leadJson.contact) || '',
-          requirement: (leadJson && leadJson.requirement) || message,
-          owner_summary_ta: (leadJson && leadJson.owner_summary_ta) || '',
+          name: sanitizeText(leadJson && leadJson.name, 120),
+          company: sanitizeText(leadJson && leadJson.company, 160),
+          industry: sanitizeText(leadJson && leadJson.industry, 120),
+          language: sanitizeText((leadJson && leadJson.language) || 'English', 40),
+          contact: sanitizeText(leadJson && leadJson.contact, 120),
+          requirement: sanitizeText((leadJson && leadJson.requirement) || message, 2000),
+          owner_summary_ta: sanitizeText(leadJson && leadJson.owner_summary_ta, 400),
           formFilled: state.formFilled || Boolean(leadJson && leadJson.formFilled),
           telegramAlerted: true,
           stateJson: { department: state.department, history: state.history }
@@ -416,10 +640,19 @@ const server = http.createServer(async (req, res) => {
         state.telegramAlerted = true;
       }
 
+      if (!sessions.has(sessionId) && sessions.size >= MAX_SESSIONS) {
+        const oldestKey = sessions.keys().next().value;
+        if (oldestKey) sessions.delete(oldestKey);
+      }
       sessions.set(sessionId, state);
       return sendJson(res, 200, { reply: cleanReply, department: state.department }, origin);
     } catch (err) {
-      console.error('/api/chat error:', err.message);
+      console.error('/api/chat error:', redactSecrets(err.message));
+      await sendTelegramSystemAlert(
+        'gemini_chat_error',
+        '[API FAILURE ALERT] AI Chat Endpoint Error',
+        `Route: POST /api/chat\nError: ${err.message}`
+      );
       return sendJson(res, 500, { error: 'AI Consultant temporarily unavailable' }, origin);
     }
   }
@@ -428,7 +661,9 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && path === '/api/lead') {
     try {
       const body = await readBody(req);
-      if (!body.name || !body.contact) {
+      const cleanName = sanitizeText(body.name, 120);
+      const cleanContact = sanitizeText(body.contact, 120);
+      if (!cleanName || !cleanContact) {
         return sendJson(res, 400, { error: 'name and contact are required' }, origin);
       }
 
@@ -437,29 +672,34 @@ const server = http.createServer(async (req, res) => {
         leadId,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
-        source: body.source || 'Website Discovery Form',
+        source: sanitizeText(body.source || 'Website Discovery Form', 80),
         department: 'automation_client',
         stage: 'BOOK_15MIN_SYNC',
-        name: String(body.name).trim(),
-        company: String(body.company || '').trim(),
-        industry: String(body.industry || '').trim(),
-        language: String(body.language || 'English').trim(),
-        contact: String(body.contact).trim(),
-        requirement: String(body.bottleneck || body.requirement || '').trim(),
+        name: cleanName,
+        company: sanitizeText(body.company, 160),
+        industry: sanitizeText(body.industry, 120),
+        language: sanitizeText(body.language || 'English', 40),
+        contact: cleanContact,
+        requirement: sanitizeText(body.bottleneck || body.requirement, 2000),
         owner_summary_ta: '',
         formFilled: true,
         telegramAlerted: true,
         stateJson: { source: 'contact_form' }
       };
 
-      await Promise.all([
+      const [sheetOk] = await Promise.all([
         syncToSheet2(record),
         sendTelegramAlert(record, 'NEW MEET / FORM LEAD (WEBSITE)')
       ]);
 
-      return sendJson(res, 200, { ok: true, leadId, sheet: 'Sheet2' }, origin);
+      return sendJson(res, 200, { ok: true, leadId, synced: sheetOk }, origin);
     } catch (err) {
-      console.error('/api/lead error:', err.message);
+      console.error('/api/lead error:', redactSecrets(err.message));
+      await sendTelegramSystemAlert(
+        'lead_endpoint_error',
+        '[API FAILURE ALERT] Discovery Form Endpoint Error',
+        `Route: POST /api/lead\nError: ${err.message}`
+      );
       return sendJson(res, 500, { error: 'Failed to save lead' }, origin);
     }
   }
@@ -467,7 +707,30 @@ const server = http.createServer(async (req, res) => {
   return sendJson(res, 404, { error: 'Not found' }, origin);
 });
 
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception:', redactSecrets(err?.stack || err?.message));
+  sendTelegramSystemAlert('uncaught_exception', '[CRITICAL SERVER ALERT] Uncaught Exception', err?.message || 'Unknown error', 60000);
+});
+
+process.on('unhandledRejection', (reason) => {
+  const msg = reason instanceof Error ? reason.message : String(reason);
+  console.error('Unhandled rejection:', redactSecrets(msg));
+  sendTelegramSystemAlert('unhandled_rejection', '[CRITICAL SERVER ALERT] Unhandled Rejection', msg, 60000);
+});
+
 server.listen(PORT, async () => {
   console.log(`Mithran Website Agent (0-dep Node.js) running on port ${PORT}`);
-  await hydrateFromGoogleSheet();
+  const hydrated = await hydrateFromGoogleSheet();
+  const health = await runDependencyHealthCheck({ notifyOnFailure: true });
+  const statusSummary = [
+    `Overall: ${health.ok ? 'ALL SYSTEMS OPERATIONAL' : 'DEGRADED'}`,
+    `Website: https://mithran-automation.github.io/`,
+    `Backend: https://portfolio-yncd.onrender.com`,
+    `Sessions Hydrated: ${sessions.size} (${hydrated ? 'OK' : 'Skipped'})`,
+    `Gemini API: ${health.checks.gemini.ok ? 'OK' : 'FAIL'} (${health.checks.gemini.detail})`,
+    `Database Sync: ${health.checks.database.ok ? 'OK' : 'FAIL'} (${health.checks.database.detail})`,
+    `Telegram Bot: ${health.checks.telegram.ok ? 'OK' : 'FAIL'} (${health.checks.telegram.detail})`,
+    `Security Patch: Strict CORS + Security Headers + Rate Limit (${RATE_LIMIT_MAX_REQUESTS}/min) + Auto API Failure Notifier ACTIVE`
+  ].join('\n');
+  await sendTelegramSystemAlert('startup_status', 'MITHRAN AUTOMATIONS — SYSTEM STATUS', statusSummary, 0);
 });
