@@ -15,11 +15,11 @@ import { URL } from 'node:url';
 const PORT = Number(process.env.PORT || 3001);
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
 const SHEET2_URL = process.env.GOOGLE_SHEET2_WEBHOOK_URL || '';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
-const DATADRONE_FORM_URL = process.env.DATADRONE_FORM_URL || 'https://wa.me/919342915874?text=Hi%20Mithran,%20I%20want%20to%20join%20the%20DataDrone%20Cybersecurity%20Workshop';
+const DATADRONE_FORM_URL = process.env.DATADRONE_FORM_URL || 'https://docs.google.com/forms/d/e/1FAIpQLSdBuwBW55-RRs-RecVp9oAX8KOQh5H7xYlKcaMXjkRrMFaQ7Q/viewform?usp=header';
 
 // In-memory lead/session store hydrated from Sheet2
 const sessions = new Map();
@@ -192,38 +192,50 @@ async function sendTelegramAlert(leadRecord, headerLabel = 'NEW WEBSITE LEAD') {
   }
 }
 
-async function callGemini(department, history, userMessage) {
+async function callGemini(department, history, userMessage, previousInteractionId = null) {
   if (!GEMINI_API_KEY) {
     throw new Error('GEMINI_API_KEY not configured');
   }
 
-  const contents = [
-    ...history.slice(-10).map(m => ({
-      role: m.role === 'model' ? 'model' : 'user',
-      parts: [{ text: m.text }]
-    })),
-    { role: 'user', parts: [{ text: userMessage }] }
-  ];
+  // Build input: use previous_interaction_id when available, or include recent history context
+  let inputText = userMessage;
+  if (!previousInteractionId && history.length > 0) {
+    const recent = history.slice(-6).map(m => `${m.role === 'model' ? 'Assistant' : 'User'}: ${m.text}`).join('\n');
+    inputText = `Recent conversation:\n${recent}\n\nUser: ${userMessage}`;
+  }
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: buildSystemPrompt(department) }] },
-        contents
-      })
-    }
-  );
+  const payload = {
+    model: GEMINI_MODEL,
+    system_instruction: buildSystemPrompt(department),
+    input: inputText
+  };
+  if (previousInteractionId) {
+    payload.previous_interaction_id = previousInteractionId;
+  }
+
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': GEMINI_API_KEY
+    },
+    body: JSON.stringify(payload)
+  });
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`Gemini HTTP ${res.status}: ${errText}`);
+    throw new Error(`Gemini Interactions HTTP ${res.status}: ${errText}`);
   }
 
   const data = await res.json();
-  return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Thank you! Please share your WhatsApp number or email to schedule a 15-min Google Meet.';
+  const outputs = Array.isArray(data?.outputs) ? data.outputs : [];
+  const textOutput = [...outputs].reverse().find(o => o && typeof o.text === 'string');
+  const replyText = textOutput?.text || 'Thank you! Please share your WhatsApp number or email to schedule a 15-min Google Meet.';
+
+  return {
+    text: replyText,
+    interactionId: data?.id || null
+  };
 }
 
 function sendJson(res, statusCode, payload, originHeader) {
@@ -301,7 +313,11 @@ const server = http.createServer(async (req, res) => {
       const isWorkshopConfirm = state.department === 'cybersecurity_workshop' &&
         (message.includes('👍') || low.includes('filled') || low.includes('registered'));
 
-      let rawReply = await callGemini(state.department, state.history, message);
+      const geminiResult = await callGemini(state.department, state.history, message, state.lastInteractionId || null);
+      let rawReply = geminiResult.text;
+      if (geminiResult.interactionId) {
+        state.lastInteractionId = geminiResult.interactionId;
+      }
 
       // Extract structured lead if present
       let leadJson = null;
