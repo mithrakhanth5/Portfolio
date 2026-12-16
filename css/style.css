@@ -1836,29 +1836,6 @@ body {
     height: 460px;
   }
 
-  .cookie-banner {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 1rem;
-  }
-
-  .cookie-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-    padding-right: 0;
-  }
-
-  .cookie-actions {
-    flex-direction: row;
-  }
-
-  .cookie-actions .btn {
-    flex: 1;
-    padding: 0.55rem 0.75rem;
-    font-size: 0.8rem;
-  }
 }
 
 /* ==========================================================================
@@ -1921,4 +1898,34 @@ body {
   align-items: center;
   gap: 0.65rem;
   flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .cookie-banner {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1rem;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cookie-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding-right: 0;
+  }
+
+  .cookie-actions {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .cookie-actions .btn {
+    flex: 1;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8rem;
+    text-align: center;
+    justify-content: center;
+  }
 }
