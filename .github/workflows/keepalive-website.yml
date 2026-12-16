@@ -11,12 +11,8 @@ jobs:
     steps:
       - name: Ping Render /health endpoint
         env:
-          WEBSITE_AGENT_URL: ${{ vars.WEBSITE_AGENT_URL }}
+          WEBSITE_AGENT_URL: ${{ vars.WEBSITE_AGENT_URL || 'https://portfolio-yncd.onrender.com' }}
         run: |
-          if [ -z "$WEBSITE_AGENT_URL" ]; then
-            echo "WEBSITE_AGENT_URL repository variable not set yet. Skipping."
-            exit 0
-          fi
           curl -fsS --max-time 25 "${WEBSITE_AGENT_URL%/}/health"
           echo ""
           echo "Keepalive ping succeeded."

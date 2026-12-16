@@ -7,8 +7,7 @@
  */
 
 window.MITHRAN_CONFIG = window.MITHRAN_CONFIG || {
-  // Paste your deployed Render URL here (e.g. 'https://mithran-website-agent.onrender.com')
-  RENDER_API_BASE: '',
+  RENDER_API_BASE: 'https://portfolio-yncd.onrender.com',
   get AGENT_API_URL() {
     return this.RENDER_API_BASE ? `${this.RENDER_API_BASE.replace(/\/$/, '')}/api/chat` : '';
   },
