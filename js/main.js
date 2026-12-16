@@ -319,18 +319,22 @@ ${payload.bottleneck}`;
    7. Cookie Consent Banner (Shown on First Visit Across All Pages)
    ========================================================================== */
 function initCookieConsent() {
-  const storageKey = 'mithran_cookie_consent';
+  const storageKey = 'mithran_cookie_consent_v2';
   if (localStorage.getItem(storageKey)) return;
 
   const bannerHtml = `
     <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Preferences">
-      <div class="cookie-title" data-i18n="cookie_title">Cookie Preferences</div>
-      <p class="cookie-desc" data-i18n="cookie_desc">
-        We use essential cookies to remember your display and language preferences and ensure smooth site navigation.
-      </p>
-      <div class="cookie-actions">
-        <button id="cookie-accept-btn" type="button" class="btn btn-primary" data-i18n="cookie_accept">Accept Cookies</button>
-        <button id="cookie-essential-btn" type="button" class="btn btn-secondary" data-i18n="cookie_essential">Essential Only</button>
+      <div class="cookie-inner">
+        <div class="cookie-text">
+          <div class="cookie-title" data-i18n="cookie_title">Cookie Preferences</div>
+          <p class="cookie-desc" data-i18n="cookie_desc">
+            We use essential cookies to remember your display and language preferences and ensure smooth site navigation.
+          </p>
+        </div>
+        <div class="cookie-actions">
+          <button id="cookie-accept-btn" type="button" class="btn btn-primary" data-i18n="cookie_accept">Accept Cookies</button>
+          <button id="cookie-essential-btn" type="button" class="btn btn-secondary" data-i18n="cookie_essential">Essential Only</button>
+        </div>
       </div>
     </aside>
   `;

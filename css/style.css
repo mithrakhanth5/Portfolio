@@ -1715,11 +1715,17 @@ body {
   }
 
   .cookie-banner {
-    left: 12px;
-    right: 12px;
-    bottom: 74px;
-    max-width: none;
+    left: 0;
+    right: 0;
+    bottom: 0;
     padding: 1rem;
+  }
+
+  .cookie-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding-right: 0;
   }
 
   .cookie-actions {
@@ -1734,23 +1740,35 @@ body {
 }
 
 /* ==========================================================================
-   COOKIE CONSENT BANNER
+   COOKIE CONSENT BANNER (BOTTOM DOCKED BAR)
    ========================================================================== */
 .cookie-banner {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
-  max-width: 420px;
+  bottom: 0;
+  left: 0;
+  right: 0;
   background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
+  border-top: 1px solid var(--border-strong);
+  padding: 0.95rem 2rem;
+  box-shadow: 0 -10px 35px rgba(15, 23, 42, 0.12);
   z-index: 9600;
+  animation: cookieSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cookie-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-right: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.cookie-text {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  animation: cookieSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 0.2rem;
 }
 
 @keyframes cookieSlideUp {
@@ -1765,7 +1783,7 @@ body {
 }
 
 .cookie-title {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -1773,11 +1791,12 @@ body {
 .cookie-desc {
   font-size: 0.82rem;
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .cookie-actions {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  flex-shrink: 0;
 }
