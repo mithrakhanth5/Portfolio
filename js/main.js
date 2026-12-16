@@ -324,18 +324,21 @@ function initCookieConsent() {
 
   const bannerHtml = `
     <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Preferences">
-      <div class="cookie-title">Cookie Preferences</div>
-      <p class="cookie-desc">
-        We use essential cookies to remember your display preferences and ensure smooth site navigation.
+      <div class="cookie-title" data-i18n="cookie_title">Cookie Preferences</div>
+      <p class="cookie-desc" data-i18n="cookie_desc">
+        We use essential cookies to remember your display and language preferences and ensure smooth site navigation.
       </p>
       <div class="cookie-actions">
-        <button id="cookie-accept-btn" type="button" class="btn btn-primary">Accept Cookies</button>
-        <button id="cookie-essential-btn" type="button" class="btn btn-secondary">Essential Only</button>
+        <button id="cookie-accept-btn" type="button" class="btn btn-primary" data-i18n="cookie_accept">Accept Cookies</button>
+        <button id="cookie-essential-btn" type="button" class="btn btn-secondary" data-i18n="cookie_essential">Essential Only</button>
       </div>
     </aside>
   `;
 
   document.body.insertAdjacentHTML('beforeend', bannerHtml);
+  if (typeof window.applySiteLanguage === 'function') {
+    window.applySiteLanguage(localStorage.getItem('mithran_lang') || 'en');
+  }
 
   const banner = document.getElementById('cookie-banner');
   const acceptBtn = document.getElementById('cookie-accept-btn');

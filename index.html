@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Intelligent Automation Systems Built for Real-World Operations. Follow @mithran.automation." />
   <meta name="twitter:image" content="https://mithrakhanth5.github.io/Portfolio/assets/mithran-profile.jpg" />
 
-  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
   <script src="vendor/three.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'"></script>
   <script src="vendor/gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
   <script src="vendor/ScrollTrigger.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'"></script>
@@ -36,28 +36,33 @@
       <a href="index.html" class="brand-lockup">
         <span class="brand-text-group">
           <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
-          <span class="brand-handle">@mithran.automation</span>
         </span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="index.html" class="nav-link active">Home</a></li>
-          <li><a href="solutions.html" class="nav-link">Solutions</a></li>
-          <li><a href="industries.html" class="nav-link">Industries</a></li>
-          <li><a href="about.html" class="nav-link">About Mithran</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="index.html" class="nav-link active" data-i18n="nav_home">Home</a></li>
+          <li><a href="solutions.html" class="nav-link" data-i18n="nav_solutions">Solutions</a></li>
+          <li><a href="industries.html" class="nav-link" data-i18n="nav_industries">Industries</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav_about">About Mithran</a></li>
+          <li><a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
+        <select id="nav-lang-select" class="nav-lang-select" aria-label="Select Website Language">
+          <option value="en">EN</option>
+          <option value="ta">தமிழ்</option>
+          <option value="hi">हिंदी</option>
+          <option value="ml">മലയാളം</option>
+        </select>
         <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark Reader Mode" title="Toggle Light / Dark Mode">
           <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
           <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
 
         <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp</a>
-        <a href="contact.html" class="btn btn-primary">Book 15-Min Sync</a>
+        <a href="contact.html" class="btn btn-primary" data-i18n="nav_book">Book 15-Min Sync</a>
 
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -93,32 +98,32 @@
     <section class="hero-section">
       <div class="container hero-grid">
         <div>
-          <div class="mono-pill gsap-hero">
+          <div class="mono-pill gsap-hero" data-i18n="hero_pill">
             AI &amp; BUSINESS PROCESS AUTOMATION · MULTILINGUAL SYSTEMS
           </div>
 
-          <h1 class="hero-headline gsap-hero">
+          <h1 class="hero-headline gsap-hero" data-i18n="hero_title">
             Intelligent Automation Systems Built for <em>Real-World</em> Operations.
           </h1>
 
           <div class="glow-beam gsap-hero"></div>
 
-          <p class="hero-subheadline gsap-hero">
+          <p class="hero-subheadline gsap-hero" data-i18n="hero_sub">
             I'm <strong>Mithran</strong>, Lead Automation Architect at <strong>Mithran Automations</strong>. We turn repetitive manual workflows, slow DM responses, and disconnected spreadsheets into 24/7 intelligent automation systems for manufacturing, retail, and service businesses.
           </p>
 
           <div class="hero-languages gsap-hero">
-            <span class="lang-label">Supported Languages:</span>
-            <span class="mono-tag">English</span>
-            <span class="mono-tag">தமிழ் (Tamil)</span>
-            <span class="mono-tag">हिंदी (Hindi)</span>
-            <span class="mono-tag">മലയാളം (Malayalam)</span>
+            <span class="lang-label" data-i18n="hero_lang_label">Language:</span>
+            <button type="button" class="lang-switch-btn active" data-lang="en">English</button>
+            <button type="button" class="lang-switch-btn" data-lang="ta">தமிழ் (Tamil)</button>
+            <button type="button" class="lang-switch-btn" data-lang="hi">हिंदी (Hindi)</button>
+            <button type="button" class="lang-switch-btn" data-lang="ml">മലയാളം (Malayalam)</button>
           </div>
 
           <div class="hero-ctas gsap-hero">
-            <a href="contact.html" class="btn btn-primary btn-lg">Book a 15-Min Google Meet</a>
-            <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">Message on WhatsApp</a>
-            <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">DM @mithran.automation</a>
+            <a href="contact.html" class="btn btn-primary btn-lg" data-i18n="cta_book">Book a 15-Min Google Meet</a>
+            <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" data-i18n="cta_wa">Message on WhatsApp</a>
+            <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg" data-i18n="cta_ig">DM on Instagram</a>
           </div>
         </div>
 
@@ -127,16 +132,16 @@
           <div class="arch-card-header">
             <div class="arch-card-title">
               <span class="status-dot"></span>
-              <span>SYSTEM ARCHITECTURE · LIVE PATTERN</span>
+              <span data-i18n="arch_title">SYSTEM ARCHITECTURE · LIVE PATTERN</span>
             </div>
-            <span class="sim-badge">Simulated Demo</span>
+            <span class="sim-badge" data-i18n="arch_sim">Simulated Demo</span>
           </div>
 
           <div class="arch-pipeline">
             <div class="arch-node active" data-step="1">
               <div class="arch-node-left">
-                <span class="arch-step">01 · INBOUND CHANNEL</span>
-                <span class="arch-desc">Website / Instagram DM / WhatsApp</span>
+                <span class="arch-step" data-i18n="arch_step1_title">Inbound Channel</span>
+                <span class="arch-desc" data-i18n="arch_step1_desc">Website / Instagram DM / WhatsApp</span>
                 <span class="arch-sub">Instant webhook capture via official APIs</span>
               </div>
               <span class="mono-tag">OFFICIAL APIS</span>
@@ -146,8 +151,8 @@
 
             <div class="arch-node" data-step="2">
               <div class="arch-node-left">
-                <span class="arch-step">02 · AI CONSULTANT</span>
-                <span class="arch-desc">Multilingual AI Engine (EN / TA / HI / ML)</span>
+                <span class="arch-step" data-i18n="arch_step2_title">AI Consultant</span>
+                <span class="arch-desc" data-i18n="arch_step2_desc">Multilingual AI Engine (EN / TA / HI / ML)</span>
                 <span class="arch-sub">Understands buyer intent &amp; qualifies naturally</span>
               </div>
               <span class="mono-tag">INTENT ENGINE</span>
@@ -157,8 +162,8 @@
 
             <div class="arch-node" data-step="3">
               <div class="arch-node-left">
-                <span class="arch-step">03 · LEAD &amp; CRM SYNC</span>
-                <span class="arch-desc">Google Sheets + Owner Summary</span>
+                <span class="arch-step" data-i18n="arch_step3_title">Lead &amp; CRM Sync</span>
+                <span class="arch-desc" data-i18n="arch_step3_desc">Google Sheets + Owner Summary</span>
                 <span class="arch-sub">Structured logging of name, industry &amp; consent</span>
               </div>
               <span class="mono-tag">GOOGLE SHEETS</span>
@@ -168,8 +173,8 @@
 
             <div class="arch-node" data-step="4">
               <div class="arch-node-left">
-                <span class="arch-step">04 · INSTANT ACTION</span>
-                <span class="arch-desc">Telegram Bot Alert + Opt-In Follow-Up</span>
+                <span class="arch-step" data-i18n="arch_step4_title">Instant Action</span>
+                <span class="arch-desc" data-i18n="arch_step4_desc">Telegram Bot Alert + Opt-In Follow-Up</span>
                 <span class="arch-sub">Real-time dispatch &amp; policy-compliant follow-up</span>
               </div>
               <span class="mono-tag">TELEGRAM ALERTS</span>
@@ -182,7 +187,7 @@
 
           <div class="arch-footer-row">
             <span style="font-size:0.75rem; color:var(--text-dim);">Select any step to inspect the data flow</span>
-            <button id="arch-replay-btn" type="button" class="btn btn-secondary" style="padding:0.35rem 0.85rem; font-size:0.75rem;">
+            <button id="arch-replay-btn" type="button" class="btn btn-secondary" style="padding:0.35rem 0.85rem; font-size:0.75rem;" data-i18n="arch_replay">
               Replay Flow
             </button>
           </div>
@@ -194,9 +199,9 @@
     <section class="section-padding section-divider">
       <div class="container">
         <div class="section-header gsap-reveal">
-          <span class="mono-pill">Directory</span>
-          <h2 class="section-title">Explore Mithran Automations</h2>
-          <p class="section-subtitle">
+          <span class="mono-pill" data-i18n="hub_pill">Directory</span>
+          <h2 class="section-title" data-i18n="hub_title">Explore Mithran Automations</h2>
+          <p class="section-subtitle" data-i18n="hub_sub">
             Browse our core automation capabilities, South India industry blueprints, founder background, or book a 15-minute discovery sync.
           </p>
         </div>
@@ -204,29 +209,29 @@
         <div class="hub-grid">
           <a href="solutions.html" class="hub-card gsap-reveal">
             <span class="hub-num">SOLUTIONS</span>
-            <h3>Automation Systems</h3>
-            <p>Instagram &amp; WhatsApp AI agents, Google Sheets + Telegram pipelines, custom workflow pipelines, and engineering.</p>
+            <h3 data-i18n="hub_sol_title">Automation Systems</h3>
+            <p data-i18n="hub_sol_desc">Instagram &amp; WhatsApp AI agents, Google Sheets + Telegram pipelines, custom workflow pipelines, and engineering.</p>
             <span class="hub-arrow">View Solutions &rarr;</span>
           </a>
 
           <a href="industries.html" class="hub-card gsap-reveal">
             <span class="hub-num">INDUSTRIES</span>
-            <h3>South India Blueprints</h3>
-            <p>Workflow architectures for Textiles, Food &amp; FMCG, Automotive, Jewellery, Healthcare, Solar, and more.</p>
+            <h3 data-i18n="hub_ind_title">South India Blueprints</h3>
+            <p data-i18n="hub_ind_desc">Workflow architectures for Textiles, Food &amp; FMCG, Automotive, Jewellery, Healthcare, Solar, and more.</p>
             <span class="hub-arrow">View Blueprints &rarr;</span>
           </a>
 
           <a href="about.html" class="hub-card gsap-reveal">
             <span class="hub-num">ABOUT</span>
-            <h3>Mithran &amp; Process</h3>
-            <p>Meet the Lead Automation Architect, official API stack, and our 3-step engagement process.</p>
+            <h3 data-i18n="hub_about_title">Mithran &amp; Process</h3>
+            <p data-i18n="hub_about_desc">Meet the Lead Automation Architect, capability stack, and our 3-step engagement process.</p>
             <span class="hub-arrow">About &amp; Process &rarr;</span>
           </a>
 
           <a href="contact.html" class="hub-card gsap-reveal">
             <span class="hub-num">CONSULTATION</span>
-            <h3>Book 15-Min Sync</h3>
-            <p>Direct WhatsApp, Instagram DM, Google Meet booking form, and workflow assessment.</p>
+            <h3 data-i18n="hub_contact_title">Book 15-Min Sync</h3>
+            <p data-i18n="hub_contact_desc">Direct WhatsApp, Instagram DM, Google Meet booking form, and workflow assessment.</p>
             <span class="hub-arrow">Book Consultation &rarr;</span>
           </a>
         </div>
@@ -256,9 +261,10 @@
     </div>
   </footer>
 
-  <script src="js/three-scene.js?v=10"></script>
-  <script src="js/transitions.js?v=10"></script>
-  <script src="js/ai-agent.js?v=10"></script>
-  <script src="js/main.js?v=10"></script>
+  <script src="js/three-scene.js?v=11"></script>
+  <script src="js/transitions.js?v=11"></script>
+  <script src="js/ai-agent.js?v=11"></script>
+  <script src="js/i18n.js?v=11"></script>
+  <script src="js/main.js?v=11"></script>
 </body>
 </html>

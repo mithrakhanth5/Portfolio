@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solutions | Mithran Automations</title>
   <meta name="description" content="Enterprise AI DM Agents, Lead Capture &amp; CRM Pipelines (Google Sheets + Telegram), Automated Workflows, and Custom Engineering by Mithran Automations." />
-  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
   <script src="vendor/three.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'"></script>
   <script src="vendor/gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
   <script src="vendor/ScrollTrigger.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'"></script>
@@ -21,27 +21,32 @@
       <a href="index.html" class="brand-lockup">
         <span class="brand-text-group">
           <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
-          <span class="brand-handle">@mithran.automation</span>
         </span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="solutions.html" class="nav-link active">Solutions</a></li>
-          <li><a href="industries.html" class="nav-link">Industries</a></li>
-          <li><a href="about.html" class="nav-link">About Mithran</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+          <li><a href="solutions.html" class="nav-link active" data-i18n="nav_solutions">Solutions</a></li>
+          <li><a href="industries.html" class="nav-link" data-i18n="nav_industries">Industries</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav_about">About Mithran</a></li>
+          <li><a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
+        <select id="nav-lang-select" class="nav-lang-select" aria-label="Select Website Language">
+          <option value="en">EN</option>
+          <option value="ta">தமிழ்</option>
+          <option value="hi">हिंदी</option>
+          <option value="ml">മലയാളം</option>
+        </select>
         <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark Reader Mode">
           <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
           <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
         <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp</a>
-        <a href="contact.html" class="btn btn-primary">Book 15-Min Sync</a>
+        <a href="contact.html" class="btn btn-primary" data-i18n="nav_book">Book 15-Min Sync</a>
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
@@ -74,12 +79,12 @@
     <section class="page-hero-pad">
       <div class="container">
         <div class="section-header gsap-hero" style="margin-bottom:0;">
-          <span class="mono-pill">Core Automation Capabilities</span>
-          <h1 class="section-title" style="font-size:2.75rem;">
+          <span class="mono-pill" data-i18n="sol_pill">Core Automation Capabilities</span>
+          <h1 class="section-title" style="font-size:2.75rem;" data-i18n="sol_title">
             Business <span class="brand-gradient-text">Automation</span> Systems
           </h1>
           <div class="glow-beam"></div>
-          <p class="section-subtitle">
+          <p class="section-subtitle" data-i18n="sol_sub">
             Built on official APIs, clean data ownership, Google Sheets CRM sync, and instant Telegram owner alerts.
           </p>
         </div>
@@ -96,8 +101,8 @@
               </div>
               <span class="cap-num">CONVERSATIONAL</span>
             </div>
-            <h2 class="cap-title">AI DM &amp; Conversational Sales Agents</h2>
-            <p class="cap-desc">
+            <h2 class="cap-title" data-i18n="sol_cap1_title">AI DM &amp; Conversational Sales Agents</h2>
+            <p class="cap-desc" data-i18n="sol_cap1_desc">
               24/7 multilingual customer engagement on Instagram, Website &amp; WhatsApp (English, Tamil, Hindi, Malayalam). Understands business intent naturally, recommends relevant workflows, and captures qualified leads without robotic scripts.
             </p>
             <div class="cap-tags">
@@ -114,8 +119,8 @@
               </div>
               <span class="cap-num">CRM &amp; SHEETS</span>
             </div>
-            <h2 class="cap-title">End-to-End Lead Capture &amp; CRM Pipelines</h2>
-            <p class="cap-desc">
+            <h2 class="cap-title" data-i18n="sol_cap2_title">End-to-End Lead Capture &amp; CRM Pipelines</h2>
+            <p class="cap-desc" data-i18n="sol_cap2_desc">
               Automatically extracts buyer name, industry, requirement, and consent, syncs directly into structured Google Sheets / CRMs, and sends instant structured alerts to your Telegram Bot.
             </p>
             <div class="cap-tags">
@@ -132,8 +137,8 @@
               </div>
               <span class="cap-num">OPERATIONS</span>
             </div>
-            <h2 class="cap-title">Workflow &amp; Operations Automation</h2>
-            <p class="cap-desc">
+            <h2 class="cap-title" data-i18n="sol_cap3_title">Workflow &amp; Operations Automation</h2>
+            <p class="cap-desc" data-i18n="sol_cap3_desc">
               Connects disconnected spreadsheets, order forms, inventory logs, and notifications into automated daily reporting and status tracking.
             </p>
             <div class="cap-tags">
@@ -150,8 +155,8 @@
               </div>
               <span class="cap-num">RETENTION</span>
             </div>
-            <h2 class="cap-title">Opt-In Follow-Up &amp; Retention Systems</h2>
-            <p class="cap-desc">
+            <h2 class="cap-title" data-i18n="sol_cap4_title">Opt-In Follow-Up &amp; Retention Systems</h2>
+            <p class="cap-desc" data-i18n="sol_cap4_desc">
               Policy-compliant Instagram 24-hour window handling and opt-in WhatsApp follow-ups so high-intent enquiries never go cold.
             </p>
             <div class="cap-tags">
@@ -217,9 +222,10 @@
     </div>
   </footer>
 
-  <script src="js/three-scene.js?v=10"></script>
-  <script src="js/transitions.js?v=10"></script>
-  <script src="js/ai-agent.js?v=10"></script>
-  <script src="js/main.js?v=10"></script>
+  <script src="js/three-scene.js?v=11"></script>
+  <script src="js/transitions.js?v=11"></script>
+  <script src="js/ai-agent.js?v=11"></script>
+  <script src="js/i18n.js?v=11"></script>
+  <script src="js/main.js?v=11"></script>
 </body>
 </html>
