@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initArchitectureVisualizer();
   initIndustryBlueprints();
   initDiscoveryForm();
+  initCookieConsent();
 });
 
 /* ==========================================================================
@@ -312,4 +313,45 @@ ${payload.bottleneck}`;
 
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   });
+}
+
+/* ==========================================================================
+   7. Cookie Consent Banner (Shown on First Visit Across All Pages)
+   ========================================================================== */
+function initCookieConsent() {
+  const storageKey = 'mithran_cookie_consent';
+  if (localStorage.getItem(storageKey)) return;
+
+  const bannerHtml = `
+    <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Preferences">
+      <div class="cookie-title">Cookie Preferences</div>
+      <p class="cookie-desc">
+        We use essential cookies to remember your display preferences and ensure smooth site navigation.
+      </p>
+      <div class="cookie-actions">
+        <button id="cookie-accept-btn" type="button" class="btn btn-primary">Accept Cookies</button>
+        <button id="cookie-essential-btn" type="button" class="btn btn-secondary">Essential Only</button>
+      </div>
+    </aside>
+  `;
+
+  document.body.insertAdjacentHTML('beforeend', bannerHtml);
+
+  const banner = document.getElementById('cookie-banner');
+  const acceptBtn = document.getElementById('cookie-accept-btn');
+  const essentialBtn = document.getElementById('cookie-essential-btn');
+
+  function saveConsent(value) {
+    localStorage.setItem(storageKey, value);
+    document.cookie = `${storageKey}=${value}; path=/; max-age=31536000; SameSite=Lax`;
+    if (banner) {
+      banner.style.opacity = '0';
+      banner.style.transform = 'translateY(12px)';
+      banner.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+      setTimeout(() => banner.remove(), 220);
+    }
+  }
+
+  if (acceptBtn) acceptBtn.addEventListener('click', () => saveConsent('accepted'));
+  if (essentialBtn) essentialBtn.addEventListener('click', () => saveConsent('essential'));
 }
