@@ -277,7 +277,15 @@ async function callGemini(department, history, userMessage, previousInteractionI
 }
 
 function sendJson(res, statusCode, payload, originHeader) {
-  const allowOrigin = ALLOWED_ORIGIN === '*' ? '*' : (originHeader && originHeader.includes('localhost') ? originHeader : ALLOWED_ORIGIN);
+  const allowedList = [
+    'https://mithran-automation.github.io',
+    'https://mithrakhanth5.github.io',
+    ALLOWED_ORIGIN
+  ];
+  let allowOrigin = ALLOWED_ORIGIN === '*' ? '*' : 'https://mithran-automation.github.io';
+  if (originHeader && (originHeader.includes('localhost') || allowedList.includes(originHeader))) {
+    allowOrigin = originHeader;
+  }
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': allowOrigin,

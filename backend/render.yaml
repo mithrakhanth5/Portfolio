@@ -9,7 +9,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: ALLOWED_ORIGIN
-        value: https://mithrakhanth5.github.io
+        value: https://mithran-automation.github.io
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
       - key: GEMINI_API_KEY
