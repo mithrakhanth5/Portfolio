@@ -16,7 +16,7 @@ const PORT = Number(process.env.PORT || 3001);
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
-const SHEET2_URL = process.env.GOOGLE_SHEET2_WEBHOOK_URL || '';
+const SHEET2_URL = process.env.GOOGLE_SHEET2_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbxH1x8aQCMk90FpFlaNgZHl4iFejPvn_k65LWheYfK5pZUh2I-BzDkBKaOi070-VrLXOw/exec';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
 const DATADRONE_FORM_URL = process.env.DATADRONE_FORM_URL || 'https://docs.google.com/forms/d/e/1FAIpQLSdBuwBW55-RRs-RecVp9oAX8KOQh5H7xYlKcaMXjkRrMFaQ7Q/viewform?usp=header';
