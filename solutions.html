@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions | Mithran Automations</title>
+  <meta name="description" content="Enterprise AI DM Agents, Lead Capture & CRM Pipelines (Google Sheets + Telegram), n8n Workflows, and Custom Engineering by Mithran Automations." />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <script src="vendor/three.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'"></script>
+  <script src="vendor/gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
+  <script src="vendor/ScrollTrigger.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'"></script>
+  <script src="vendor/lenis.min.js"></script>
+</head>
+<body>
+  <div id="page-curtain" class="page-transition-curtain" aria-hidden="true"><div class="curtain-beam"></div></div>
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <header class="exec-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-text-group">
+          <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
+          <span class="brand-handle">@mithran.automation</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="solutions.html" class="nav-link active">Solutions</a></li>
+          <li><a href="industries.html" class="nav-link">Industries</a></li>
+          <li><a href="about.html" class="nav-link">About Mithran</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark Reader Mode">
+          <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp</a>
+        <a href="contact.html" class="btn btn-primary">Book 15-Min Sync</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+  <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div>
+      <div class="mobile-nav-header">
+        <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
+        <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close Menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="solutions.html" class="mobile-nav-link">Solutions</a></li>
+        <li><a href="industries.html" class="mobile-nav-link">Industries</a></li>
+        <li><a href="about.html" class="mobile-nav-link">About Mithran</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:0.65rem;">
+      <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp (+91 9342915874)</a>
+      <a href="contact.html" class="btn btn-primary" style="text-align:center;">Book 15-Min Sync</a>
+    </div>
+  </aside>
+
+  <main class="content-layer">
+    <section class="page-hero-pad">
+      <div class="container">
+        <div class="section-header gsap-hero" style="margin-bottom:0;">
+          <span class="mono-pill">01 · Core Automation Capabilities</span>
+          <h1 class="section-title" style="font-size:2.75rem;">
+            Enterprise-Grade <span class="brand-gradient-text">Automation</span> Pillars
+          </h1>
+          <div class="glow-beam"></div>
+          <p class="section-subtitle">
+            Every system is engineered around official APIs, clean data ownership, Google Sheets CRM sync, and instant Telegram owner alerts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" style="padding-top:1rem;">
+      <div class="container">
+        <div class="capabilities-grid">
+          <article class="capability-card gsap-reveal">
+            <div class="cap-header">
+              <div class="cap-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+              <span class="cap-num">PILLAR 01</span>
+            </div>
+            <h2 class="cap-title">AI DM &amp; Conversational Sales Agents</h2>
+            <p class="cap-desc">
+              24/7 multilingual customer engagement on Instagram, Website &amp; WhatsApp (English, Tamil, Hindi, Malayalam). Understands business intent naturally, recommends relevant workflows, and captures qualified leads without robotic scripts.
+            </p>
+            <div class="cap-tags">
+              <span class="mono-tag">META GRAPH API</span>
+              <span class="mono-tag">GEMINI AI</span>
+              <span class="mono-tag">MULTILINGUAL</span>
+            </div>
+          </article>
+
+          <article class="capability-card gsap-reveal">
+            <div class="cap-header">
+              <div class="cap-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </div>
+              <span class="cap-num">PILLAR 02</span>
+            </div>
+            <h2 class="cap-title">End-to-End Lead Capture &amp; CRM Pipelines</h2>
+            <p class="cap-desc">
+              Automatically extracts buyer name, industry, requirement, and consent, syncs directly into structured Google Sheets / CRMs, and sends instant structured alerts to your Telegram Bot.
+            </p>
+            <div class="cap-tags">
+              <span class="mono-tag">GOOGLE SHEETS</span>
+              <span class="mono-tag">TELEGRAM BOT</span>
+              <span class="mono-tag">CRM SYNC</span>
+            </div>
+          </article>
+
+          <article class="capability-card gsap-reveal">
+            <div class="cap-header">
+              <div class="cap-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <span class="cap-num">PILLAR 03</span>
+            </div>
+            <h2 class="cap-title">Workflow &amp; Operations Automation (n8n / APIs / Webhooks)</h2>
+            <p class="cap-desc">
+              Connects disconnected spreadsheets, order forms, inventory logs, and notifications into automated daily reporting and status tracking.
+            </p>
+            <div class="cap-tags">
+              <span class="mono-tag">N8N PIPELINES</span>
+              <span class="mono-tag">REST APIS</span>
+              <span class="mono-tag">WEBHOOKS</span>
+            </div>
+          </article>
+
+          <article class="capability-card gsap-reveal">
+            <div class="cap-header">
+              <div class="cap-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <span class="cap-num">PILLAR 04</span>
+            </div>
+            <h2 class="cap-title">Opt-In Follow-Up &amp; Retention Systems</h2>
+            <p class="cap-desc">
+              Policy-compliant Instagram 24-hour window handling and opt-in WhatsApp follow-ups so high-intent enquiries never go cold.
+            </p>
+            <div class="cap-tags">
+              <span class="mono-tag">WHATSAPP OPT-IN</span>
+              <span class="mono-tag">24H WINDOW COMPLIANT</span>
+              <span class="mono-tag">RETENTION</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary Engineering & Technical Consulting -->
+    <section class="section-padding section-divider">
+      <div class="container">
+        <div class="secondary-strip gsap-reveal">
+          <div>
+            <span class="mono-pill">Secondary / Custom Engineering</span>
+            <h2 style="font-size:1.6rem; font-weight:700; margin-top:0.9rem; line-height:1.25;">
+              Need Custom Engineering Around Your Automation?
+            </h2>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin-top:0.75rem;">
+              Every custom software engagement starts with a 15-minute technical feasibility review directly with Mithran.
+            </p>
+          </div>
+          <div class="secondary-list">
+            <span class="secondary-pill">Custom Web Applications</span>
+            <span class="secondary-pill">E-Commerce &amp; WordPress Integrations</span>
+            <span class="secondary-pill">Business Dashboards</span>
+            <span class="secondary-pill">REST APIs &amp; Database Systems</span>
+            <span class="secondary-pill">Cloud Deployment</span>
+            <span class="secondary-pill">Cybersecurity Awareness &amp; Vulnerability Workshops</span>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="industries.html" class="btn btn-secondary btn-lg">Explore Industry Blueprints &rarr;</a>
+          <a href="contact.html" class="btn btn-primary btn-lg">Book 15-Min Discovery Sync</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="exec-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <strong style="color:var(--text-primary);">Mithran <span class="brand-gradient-text">Automations</span></strong>
+          <span style="color:var(--text-muted); margin-left:0.5rem;">· AI &amp; Business Process Automation</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="industries.html">Industries</a>
+          <a href="about.html">About</a>
+          <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:s.mithrakhanth@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Mithran Automations · AI &amp; Business Process Automation</span>
+        <span>Interactive workflow previews demonstrate simulated automation flows.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/three-scene.js?v=5"></script>
+  <script src="js/transitions.js?v=5"></script>
+  <script src="js/ai-agent.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+</body>
+</html>

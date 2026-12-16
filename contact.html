@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Book 15-Min Sync | Mithran Automations</title>
+  <meta name="description" content="Book a 15-minute Google Meet discovery sync or connect via WhatsApp (+91 9342915874) or Instagram (@mithran.automation)." />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <script src="vendor/three.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'"></script>
+  <script src="vendor/gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
+  <script src="vendor/ScrollTrigger.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'"></script>
+  <script src="vendor/lenis.min.js"></script>
+</head>
+<body>
+  <div id="page-curtain" class="page-transition-curtain" aria-hidden="true"><div class="curtain-beam"></div></div>
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <header class="exec-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-text-group">
+          <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
+          <span class="brand-handle">@mithran.automation</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="solutions.html" class="nav-link">Solutions</a></li>
+          <li><a href="industries.html" class="nav-link">Industries</a></li>
+          <li><a href="about.html" class="nav-link">About Mithran</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark Reader Mode">
+          <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp</a>
+        <a href="contact.html" class="btn btn-primary">Book 15-Min Sync</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+  <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div>
+      <div class="mobile-nav-header">
+        <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
+        <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close Menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="solutions.html" class="mobile-nav-link">Solutions</a></li>
+        <li><a href="industries.html" class="mobile-nav-link">Industries</a></li>
+        <li><a href="about.html" class="mobile-nav-link">About Mithran</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:0.65rem;">
+      <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp (+91 9342915874)</a>
+      <a href="contact.html" class="btn btn-primary" style="text-align:center;">Book 15-Min Sync</a>
+    </div>
+  </aside>
+
+  <main class="content-layer">
+    <section class="page-hero-pad">
+      <div class="container">
+        <div class="section-header gsap-hero" style="margin-bottom:0;">
+          <span class="mono-pill">05 · Discovery &amp; Direct Contact</span>
+          <h1 class="section-title" style="font-size:2.75rem;">
+            Ready to Automate Your <span class="brand-gradient-text">Next Workflow</span>?
+          </h1>
+          <div class="glow-beam"></div>
+          <p class="section-subtitle">
+            Book a 15-minute Google Meet discovery sync or start an instant consultation via WhatsApp or Instagram DM.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" style="padding-top:1rem;">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-channels gsap-reveal">
+            <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <div class="channel-icon wa">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </div>
+              <div>
+                <div class="channel-meta">WhatsApp Direct Consultation</div>
+                <div class="channel-value">+91 9342915874</div>
+              </div>
+            </a>
+
+            <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer" class="channel-card">
+              <div class="channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </div>
+              <div>
+                <div class="channel-meta">Instagram DM</div>
+                <div class="channel-value">@mithran.automation</div>
+              </div>
+            </a>
+
+            <a href="mailto:s.mithrakhanth@gmail.com?subject=15-Min%20Discovery%20Sync%20-%20Mithran%20Automations" class="channel-card">
+              <div class="channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <div class="channel-meta">Google Meet / Email</div>
+                <div class="channel-value">s.mithrakhanth@gmail.com</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="booking-form-card gsap-reveal">
+            <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:1.25rem;">
+              Book Your 15-Minute Discovery Sync
+            </h2>
+
+            <form id="discovery-sync-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="lead-name">Your Name</label>
+                  <input id="lead-name" type="text" class="form-input" placeholder="e.g., Karthik S" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lead-company">Company / Brand Name</label>
+                  <input id="lead-company" type="text" class="form-input" placeholder="e.g., Sri Lakshmi Foods" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="lead-industry">Industry</label>
+                  <select id="lead-industry" class="form-select" required>
+                    <option value="Food & FMCG Manufacturing">Food &amp; FMCG Manufacturing</option>
+                    <option value="Textiles & Garments">Textiles &amp; Garments</option>
+                    <option value="Cosmetics & Skincare Brands">Cosmetics &amp; Skincare Brands</option>
+                    <option value="Jewellery & Retail">Jewellery &amp; Retail</option>
+                    <option value="Logistics & Healthcare / Clinics">Logistics &amp; Healthcare / Clinics</option>
+                    <option value="Solar & B2B Services">Solar &amp; B2B Services</option>
+                    <option value="Other / Custom Engineering">Other / Custom Engineering</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lead-language">Preferred Language</label>
+                  <select id="lead-language" class="form-select" required>
+                    <option value="English">English</option>
+                    <option value="Tamil (தமிழ்)">Tamil (தமிழ்)</option>
+                    <option value="Hindi (हिंदी)">Hindi (हिंदी)</option>
+                    <option value="Malayalam (മലയാളം)">Malayalam (മലയാളം)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="lead-contact">WhatsApp Number or Email for 15-Min Google Meet Invite</label>
+                <input id="lead-contact" type="text" class="form-input" placeholder="+91 XXXXX XXXXX or name@company.com" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="lead-bottleneck">What manual process takes the most time right now?</label>
+                <textarea id="lead-bottleneck" class="form-textarea" placeholder="e.g., Replying to Instagram DMs, updating Excel stock logs, or manual dealer order tracking..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+                Request 15-Min Sync
+              </button>
+
+              <div id="form-feedback" class="form-feedback" role="status">
+                WhatsApp consultation opened with your workflow summary. Prefer email instead?
+                <a id="email-fallback-link" href="mailto:s.mithrakhanth@gmail.com" style="color:var(--accent-cyan); font-weight:600; text-decoration:underline;">Send via Email</a>.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="exec-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <strong style="color:var(--text-primary);">Mithran <span class="brand-gradient-text">Automations</span></strong>
+          <span style="color:var(--text-muted); margin-left:0.5rem;">· AI &amp; Business Process Automation</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="solutions.html">Solutions</a>
+          <a href="industries.html">Industries</a>
+          <a href="about.html">About</a>
+          <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:s.mithrakhanth@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Mithran Automations · AI &amp; Business Process Automation</span>
+        <span>Interactive workflow previews demonstrate simulated automation flows.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/three-scene.js?v=5"></script>
+  <script src="js/transitions.js?v=5"></script>
+  <script src="js/ai-agent.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+</body>
+</html>

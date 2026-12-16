@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mithran Automations | AI &amp; Business Process Automation</title>
-  <meta name="description" content="Mithran Automations (@mithran.automation) — Founder-led AI &amp; Business Process Automation Consultancy. We turn repetitive manual workflows, slow DM responses, and disconnected spreadsheets into 24/7 intelligent automation systems." />
+  <meta name="description" content="Mithran Automations (@mithran.automation) — AI &amp; Business Process Automation Consultancy. We turn repetitive manual workflows, slow DM responses, and disconnected spreadsheets into 24/7 intelligent automation systems." />
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website" />
@@ -19,33 +19,34 @@
   <meta name="twitter:description" content="Intelligent Automation Systems Built for Real-World Operations. Follow @mithran.automation." />
   <meta name="twitter:image" content="https://mithrakhanth5.github.io/Portfolio/assets/mithran-profile.jpg" />
 
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
   <script src="vendor/three.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'"></script>
+  <script src="vendor/gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
+  <script src="vendor/ScrollTrigger.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'"></script>
+  <script src="vendor/lenis.min.js"></script>
 </head>
 <body>
-  <!-- 3D WebGL Background Mesh -->
+  <div id="page-curtain" class="page-transition-curtain" aria-hidden="true"><div class="curtain-beam"></div></div>
   <div id="webgl-canvas-container" aria-hidden="true"></div>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
 
-  <!-- =======================================================================
-       SECTION 1: STICKY EXECUTIVE NAVIGATION BAR
-       ======================================================================= -->
+  <!-- Sticky Executive Navigation -->
   <header class="exec-nav">
     <div class="nav-inner">
-      <a href="#hero" class="brand-lockup">
+      <a href="index.html" class="brand-lockup">
         <span class="brand-text-group">
-          <span class="brand-wordmark">MITHRAN AUTOMATIONS</span>
+          <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
           <span class="brand-handle">@mithran.automation</span>
         </span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="#solutions" class="nav-link">Solutions</a></li>
-          <li><a href="#industries" class="nav-link">Industries</a></li>
-          <li><a href="#architecture" class="nav-link">Architecture</a></li>
-          <li><a href="#about" class="nav-link">About Mithran</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="solutions.html" class="nav-link">Solutions</a></li>
+          <li><a href="industries.html" class="nav-link">Industries</a></li>
+          <li><a href="about.html" class="nav-link">About Mithran</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
@@ -55,13 +56,8 @@
           <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
 
-        <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          WhatsApp
-        </a>
-
-        <a href="#contact" class="btn btn-primary">
-          Book 15-Min Sync
-        </a>
+        <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp</a>
+        <a href="contact.html" class="btn btn-primary">Book 15-Min Sync</a>
 
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -75,49 +71,48 @@
   <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
     <div>
       <div class="mobile-nav-header">
-        <span class="brand-wordmark">MITHRAN AUTOMATIONS</span>
+        <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
         <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close Menu">&times;</button>
       </div>
       <ul class="mobile-nav-list">
-        <li><a href="#solutions" class="mobile-nav-link">Solutions</a></li>
-        <li><a href="#industries" class="mobile-nav-link">Industries</a></li>
-        <li><a href="#architecture" class="mobile-nav-link">Architecture</a></li>
-        <li><a href="#about" class="mobile-nav-link">About Mithran</a></li>
-        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="solutions.html" class="mobile-nav-link">Solutions</a></li>
+        <li><a href="industries.html" class="mobile-nav-link">Industries</a></li>
+        <li><a href="about.html" class="mobile-nav-link">About Mithran</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       </ul>
     </div>
     <div style="display:flex; flex-direction:column; gap:0.65rem;">
       <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp (+91 9342915874)</a>
-      <a href="#contact" class="btn btn-primary mobile-nav-link" style="text-align:center;">Book 15-Min Sync</a>
+      <a href="contact.html" class="btn btn-primary" style="text-align:center;">Book 15-Min Sync</a>
     </div>
   </aside>
 
   <main class="content-layer">
-
-    <!-- =====================================================================
-         SECTION 2: HERO SECTION (ABOVE THE FOLD)
-         ===================================================================== -->
-    <section id="hero" class="hero-section">
+    <!-- Hero Section -->
+    <section class="hero-section">
       <div class="container hero-grid">
         <div>
-          <div class="mono-pill">
+          <div class="mono-pill gsap-hero">
             <span class="status-dot"></span>
             AI &amp; BUSINESS PROCESS AUTOMATION · MULTILINGUAL SYSTEMS
           </div>
 
-          <h1 class="hero-headline">
+          <h1 class="hero-headline gsap-hero">
             Intelligent Automation Systems Built for <em>Real-World</em> Operations.
           </h1>
 
-          <p class="hero-subheadline">
-            I'm <strong>Mithran</strong>, founder of <strong>Mithran Automations</strong>. I design 24/7 AI assistants, Instagram &amp; WhatsApp lead engines, and custom workflow pipelines that eliminate repetitive manual work across manufacturing, retail, and service businesses.
+          <div class="glow-beam gsap-hero"></div>
+
+          <p class="hero-subheadline gsap-hero">
+            I'm <strong>Mithran</strong>, Lead Automation Architect at <strong>Mithran Automations</strong>. I design 24/7 AI assistants, Instagram &amp; WhatsApp lead engines, and custom workflow pipelines that eliminate repetitive manual work across manufacturing, retail, and service businesses.
           </p>
 
-          <p class="hero-value-prop">
+          <p class="hero-value-prop gsap-hero">
             We turn repetitive manual workflows, slow DM responses, and disconnected spreadsheets into 24/7 intelligent automation systems.
           </p>
 
-          <div class="hero-languages">
+          <div class="hero-languages gsap-hero">
             <span class="lang-label">Supported Languages:</span>
             <span class="mono-tag">English</span>
             <span class="mono-tag">தமிழ் (Tamil)</span>
@@ -125,21 +120,15 @@
             <span class="mono-tag">മലയാളം (Malayalam)</span>
           </div>
 
-          <div class="hero-ctas">
-            <a href="#contact" class="btn btn-primary btn-lg">
-              Book a 15-Min Google Meet
-            </a>
-            <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
-              Message on WhatsApp
-            </a>
-            <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-              DM @mithran.automation
-            </a>
+          <div class="hero-ctas gsap-hero">
+            <a href="contact.html" class="btn btn-primary btn-lg">Book a 15-Min Google Meet</a>
+            <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">Message on WhatsApp</a>
+            <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">DM @mithran.automation</a>
           </div>
         </div>
 
-        <!-- Right-Side Visual: MNC-Style Live System Architecture Card -->
-        <div id="architecture" class="arch-card">
+        <!-- Right-Side Visual: Live System Architecture Card -->
+        <div class="arch-card gsap-hero">
           <div class="arch-card-header">
             <div class="arch-card-title">
               <span class="status-dot"></span>
@@ -152,8 +141,8 @@
             <div class="arch-node active" data-step="1">
               <div class="arch-node-left">
                 <span class="arch-step">01 · INBOUND CHANNEL</span>
-                <span class="arch-desc">Instagram DM / Comment / WhatsApp</span>
-                <span class="arch-sub">Instant webhook capture via official Meta APIs</span>
+                <span class="arch-desc">Website / Instagram DM / WhatsApp</span>
+                <span class="arch-sub">Instant webhook capture via official APIs</span>
               </div>
               <span class="mono-tag">META GRAPH API</span>
             </div>
@@ -174,7 +163,7 @@
             <div class="arch-node" data-step="3">
               <div class="arch-node-left">
                 <span class="arch-step">03 · LEAD &amp; CRM SYNC</span>
-                <span class="arch-desc">Google Sheets + Owner Tamil Summary</span>
+                <span class="arch-desc">Google Sheets + Owner Summary</span>
                 <span class="arch-sub">Structured logging of name, industry &amp; consent</span>
               </div>
               <span class="mono-tag">GOOGLE SHEETS</span>
@@ -185,7 +174,7 @@
             <div class="arch-node" data-step="4">
               <div class="arch-node-left">
                 <span class="arch-step">04 · INSTANT ACTION</span>
-                <span class="arch-desc">Telegram Owner Alert + Opt-In Follow-Up</span>
+                <span class="arch-desc">Telegram Bot Alert + Opt-In Follow-Up</span>
                 <span class="arch-sub">Real-time dispatch &amp; policy-compliant follow-up</span>
               </div>
               <span class="mono-tag">N8N · TELEGRAM</span>
@@ -198,7 +187,7 @@
 
           <div class="arch-footer-row">
             <span style="font-size:0.75rem; color:var(--text-dim);">Click any node to inspect simulated data flow</span>
-            <button id="arch-replay-btn" type="button" class="btn btn-secondary" style="padding:0.35rem 0.75rem; font-size:0.75rem;">
+            <button id="arch-replay-btn" type="button" class="btn btn-secondary" style="padding:0.35rem 0.85rem; font-size:0.75rem;">
               Replay Simulated Flow
             </button>
           </div>
@@ -206,403 +195,66 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         SECTION 3: CORE AUTOMATION CAPABILITIES (PRIORITY 1)
-         ===================================================================== -->
-    <section id="solutions" class="section-padding section-divider">
+    <!-- Multi-Page Directory Hub -->
+    <section class="section-padding section-divider">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="mono-pill">01 · Core Automation Capabilities</span>
-          <h2 class="section-title">Enterprise-Grade Automation Pillars</h2>
+        <div class="section-header gsap-reveal">
+          <span class="mono-pill">Explore Platform</span>
+          <h2 class="section-title">Structured by Dedicated Pages</h2>
           <p class="section-subtitle">
-            Every system is engineered around official APIs, clean data ownership, and reliable day-to-day execution.
+            Navigate directly to our core automation solutions, industry blueprints, founder profile, or 15-minute discovery booking.
           </p>
         </div>
 
-        <div class="capabilities-grid">
-          <!-- Pillar 1 -->
-          <article class="capability-card reveal">
-            <div class="cap-header">
-              <div class="cap-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              </div>
-              <span class="cap-num">PILLAR 01</span>
-            </div>
-            <h3 class="cap-title">AI DM &amp; Conversational Sales Agents</h3>
-            <p class="cap-desc">
-              24/7 multilingual customer engagement on Instagram &amp; WhatsApp (English, Tamil, Hindi, Malayalam). Understands business intent naturally, recommends relevant workflows, and captures qualified leads without robotic scripts.
-            </p>
-            <div class="cap-tags">
-              <span class="mono-tag">META GRAPH API</span>
-              <span class="mono-tag">GEMINI AI</span>
-              <span class="mono-tag">MULTILINGUAL</span>
-            </div>
-          </article>
+        <div class="hub-grid">
+          <a href="solutions.html" class="hub-card gsap-reveal">
+            <span class="hub-num">01 · PAGE</span>
+            <h3>Automation Solutions</h3>
+            <p>AI DM &amp; WhatsApp Agents, Google Sheets + Telegram pipelines, n8n workflows, and custom engineering.</p>
+            <span class="hub-arrow">Explore Solutions &rarr;</span>
+          </a>
 
-          <!-- Pillar 2 -->
-          <article class="capability-card reveal">
-            <div class="cap-header">
-              <div class="cap-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-              </div>
-              <span class="cap-num">PILLAR 02</span>
-            </div>
-            <h3 class="cap-title">End-to-End Lead Capture &amp; CRM Pipelines</h3>
-            <p class="cap-desc">
-              Automatically extracts buyer name, industry, requirement, and consent, syncs directly into structured Google Sheets / CRMs, and sends instant structured alerts to Telegram.
-            </p>
-            <div class="cap-tags">
-              <span class="mono-tag">GOOGLE SHEETS</span>
-              <span class="mono-tag">TELEGRAM ALERTS</span>
-              <span class="mono-tag">CRM SYNC</span>
-            </div>
-          </article>
+          <a href="industries.html" class="hub-card gsap-reveal">
+            <span class="hub-num">02 · PAGE</span>
+            <h3>Industry Blueprints</h3>
+            <p>Tailored automation architectures for Food &amp; FMCG, Textiles, Cosmetics, Jewellery, Healthcare, and Solar.</p>
+            <span class="hub-arrow">View Blueprints &rarr;</span>
+          </a>
 
-          <!-- Pillar 3 -->
-          <article class="capability-card reveal">
-            <div class="cap-header">
-              <div class="cap-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-              </div>
-              <span class="cap-num">PILLAR 03</span>
-            </div>
-            <h3 class="cap-title">Workflow &amp; Operations Automation (n8n / APIs / Webhooks)</h3>
-            <p class="cap-desc">
-              Connects disconnected spreadsheets, order forms, inventory logs, and notifications into automated daily reporting and status tracking.
-            </p>
-            <div class="cap-tags">
-              <span class="mono-tag">N8N PIPELINES</span>
-              <span class="mono-tag">REST APIS</span>
-              <span class="mono-tag">WEBHOOKS</span>
-            </div>
-          </article>
+          <a href="about.html" class="hub-card gsap-reveal">
+            <span class="hub-num">03 · PAGE</span>
+            <h3>About Mithran</h3>
+            <p>Meet the Lead Automation Architect, official API stack, and our 3-step enterprise engagement process.</p>
+            <span class="hub-arrow">About &amp; Process &rarr;</span>
+          </a>
 
-          <!-- Pillar 4 -->
-          <article class="capability-card reveal">
-            <div class="cap-header">
-              <div class="cap-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              </div>
-              <span class="cap-num">PILLAR 04</span>
-            </div>
-            <h3 class="cap-title">Opt-In Follow-Up &amp; Retention Systems</h3>
-            <p class="cap-desc">
-              Policy-compliant Instagram 24-hour window handling and opt-in WhatsApp follow-ups so high-intent enquiries never go cold.
-            </p>
-            <div class="cap-tags">
-              <span class="mono-tag">WHATSAPP OPT-IN</span>
-              <span class="mono-tag">24H WINDOW COMPLIANT</span>
-              <span class="mono-tag">RETENTION</span>
-            </div>
-          </article>
+          <a href="contact.html" class="hub-card gsap-reveal">
+            <span class="hub-num">04 · PAGE</span>
+            <h3>Book 15-Min Sync</h3>
+            <p>Direct WhatsApp, Instagram DM, Google Meet booking form, and instant workflow assessment.</p>
+            <span class="hub-arrow">Book Consultation &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
-
-    <!-- =====================================================================
-         SECTION 4: INDUSTRY SOLUTION BLUEPRINTS (INTERACTIVE TABS)
-         ===================================================================== -->
-    <section id="industries" class="section-padding section-divider">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="mono-pill">02 · Industry Solution Blueprints</span>
-          <h2 class="section-title">How Automation Applies to Your Sector</h2>
-          <p class="section-subtitle">
-            Structured architecture blueprints tailored to operational bottlenecks across manufacturing, D2C retail, healthcare, and B2B services.
-          </p>
-        </div>
-
-        <div class="industry-tabs" role="tablist" aria-label="Industry Solution Blueprints">
-          <button class="industry-tab-btn active" type="button" data-industry="fmcg">Food &amp; FMCG Manufacturing</button>
-          <button class="industry-tab-btn" type="button" data-industry="textiles">Textiles &amp; Garments</button>
-          <button class="industry-tab-btn" type="button" data-industry="cosmetics">Cosmetics &amp; Skincare</button>
-          <button class="industry-tab-btn" type="button" data-industry="jewellery">Jewellery &amp; Retail</button>
-          <button class="industry-tab-btn" type="button" data-industry="healthcare">Logistics &amp; Healthcare</button>
-          <button class="industry-tab-btn" type="button" data-industry="solar">Solar &amp; B2B Services</button>
-        </div>
-
-        <div class="blueprint-panel reveal">
-          <div class="blueprint-top">
-            <div>
-              <span class="mono-tag" id="bp-sector-tag">MANUFACTURING PIPELINE</span>
-              <h3 id="bp-sector-title" style="font-size:1.45rem; font-weight:700; margin-top:0.5rem;">Food &amp; FMCG Manufacturing</h3>
-            </div>
-            <a href="#contact" class="btn btn-secondary">Discuss This Blueprint</a>
-          </div>
-
-          <div class="blueprint-grid">
-            <div class="blueprint-col">
-              <span class="blueprint-col-label">01 · Manual Bottleneck</span>
-              <h4>Operational Challenge</h4>
-              <p id="bp-challenge"></p>
-            </div>
-            <div class="blueprint-col">
-              <span class="blueprint-col-label">02 · Automated Blueprint</span>
-              <h4>System Architecture</h4>
-              <p id="bp-architecture"></p>
-            </div>
-            <div class="blueprint-col">
-              <span class="blueprint-col-label">03 · Business Outcome</span>
-              <h4>Operational Clarity</h4>
-              <p id="bp-outcome"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTION 5: SECONDARY ENGINEERING & TECHNICAL CONSULTING (PRIORITY 2)
-         ===================================================================== -->
-    <section class="section-padding section-divider" style="padding: 4.5rem 0;">
-      <div class="container">
-        <div class="secondary-strip reveal">
-          <div>
-            <span class="mono-pill">Secondary / Custom Engineering</span>
-            <h2 style="font-size:1.6rem; font-weight:700; margin-top:0.9rem; line-height:1.25;">
-              Need Custom Engineering Around Your Automation?
-            </h2>
-            <p style="font-size:0.92rem; color:var(--text-muted); margin-top:0.75rem;">
-              Every custom software engagement starts with a 15-minute technical feasibility review directly with Mithran.
-            </p>
-          </div>
-
-          <div class="secondary-list">
-            <span class="secondary-pill">Custom Web Applications</span>
-            <span class="secondary-pill">E-Commerce &amp; WordPress Integrations</span>
-            <span class="secondary-pill">Business Dashboards</span>
-            <span class="secondary-pill">REST APIs &amp; Database Systems</span>
-            <span class="secondary-pill">Cloud Deployment</span>
-            <span class="secondary-pill">Cybersecurity Awareness &amp; Vulnerability Workshops</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTION 6: PERSONAL BRAND — "ABOUT MITHRAN" (FOUNDER AUTHORITY)
-         ===================================================================== -->
-    <section id="about" class="section-padding section-divider">
-      <div class="container about-grid">
-        <div class="founder-card reveal">
-          <div class="founder-photo-wrap">
-            <img src="assets/mithran-profile.jpg" alt="Mithran — Lead Automation Architect" class="founder-photo" />
-          </div>
-          <div class="founder-caption">
-            <div>
-              <div class="founder-name">Mithran (Mithra Khanth S)</div>
-              <div class="founder-role">Lead Automation Architect</div>
-            </div>
-            <span class="mono-tag">@mithran.automation</span>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <span class="mono-pill">03 · About Mithran</span>
-          <h2 class="section-title">Practical AI Engineering Built for Ground-Level Operations</h2>
-          <p style="color:var(--text-secondary); margin-top:1rem; font-size:1rem; line-height:1.7;">
-            I bridge modern AI engineering with practical, ground-level business workflows across Tamil Nadu and India. Instead of selling bloated software or generic templates, I architect lean, reliable automation systems tailored to how your team already communicates on WhatsApp, Instagram, Telegram, and spreadsheets.
-          </p>
-
-          <div class="stack-pills-row">
-            <span class="mono-tag">GEMINI API</span>
-            <span class="mono-tag">NODE.JS</span>
-            <span class="mono-tag">PYTHON</span>
-            <span class="mono-tag">META GRAPH API</span>
-            <span class="mono-tag">N8N</span>
-            <span class="mono-tag">GOOGLE APPS SCRIPT</span>
-          </div>
-
-          <div class="authority-pillars">
-            <div class="authority-item">
-              <h4>Direct Architect Access</h4>
-              <p>You speak directly with the engineer building your system — no middleman account managers.</p>
-            </div>
-            <div class="authority-item">
-              <h4>Built on Official APIs</h4>
-              <p>Official Meta Instagram &amp; WhatsApp APIs, secure token handling, and policy-compliant opt-in flows.</p>
-            </div>
-            <div class="authority-item">
-              <h4>Multilingual Native</h4>
-              <p>Built for real Indian &amp; global businesses operating in English, Tamil, Hindi, and Malayalam.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTION 7: HOW WE WORK (3-STEP ENTERPRISE ENGAGEMENT PROCESS)
-         ===================================================================== -->
-    <section id="process" class="section-padding section-divider">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="mono-pill">04 · Engagement Process</span>
-          <h2 class="section-title">How We Work</h2>
-          <p class="section-subtitle">
-            A structured, three-step consulting flow designed to move from manual bottlenecks to live automation cleanly.
-          </p>
-        </div>
-
-        <div class="process-grid">
-          <div class="process-card reveal">
-            <span class="process-step-num">01 · DISCOVERY</span>
-            <h3>15-Minute Discovery Sync</h3>
-            <p>We map your current manual workflow, bottlenecks, and existing tools (Excel, WhatsApp, Instagram, ERP).</p>
-          </div>
-          <div class="process-card reveal">
-            <span class="process-step-num">02 · ARCHITECTURE</span>
-            <h3>Custom Architecture Blueprint</h3>
-            <p>You receive a clear, practical automation plan with exact integrations and scope — no bloated jargon.</p>
-          </div>
-          <div class="process-card reveal">
-            <span class="process-step-num">03 · DEPLOYMENT</span>
-            <h3>Build, Deploy &amp; Handover</h3>
-            <p>Rapid implementation, live testing, owner alerts (Telegram/Sheets), and ongoing support.</p>
-          </div>
-        </div>
-
-        <div class="scope-note reveal">
-          <strong>Transparent Scope:</strong> Project scope and investment depend on your specific integrations, API volume, and workflow complexity — reviewed clearly during your 15-minute discovery sync.
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTION 8: HIGH-CONVERTING CONTACT & 15-MIN GOOGLE MEET BOOKING
-         ===================================================================== -->
-    <section id="contact" class="section-padding section-divider">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="mono-pill">05 · Discovery &amp; Direct Contact</span>
-          <h2 class="section-title">Ready to Automate Your Next Workflow?</h2>
-          <p class="section-subtitle">
-            Book a 15-minute Google Meet discovery sync or start an instant consultation via WhatsApp or Instagram DM.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <!-- Left Column: Verified Direct Channels -->
-          <div class="contact-channels reveal">
-            <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="channel-card">
-              <div class="channel-icon wa">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-              </div>
-              <div>
-                <div class="channel-meta">WhatsApp Direct Consultation</div>
-                <div class="channel-value">+91 9342915874</div>
-              </div>
-            </a>
-
-            <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer" class="channel-card">
-              <div class="channel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-              </div>
-              <div>
-                <div class="channel-meta">Instagram DM</div>
-                <div class="channel-value">@mithran.automation</div>
-              </div>
-            </a>
-
-            <a href="mailto:s.mithrakhanth@gmail.com?subject=15-Min%20Discovery%20Sync%20-%20Mithran%20Automations" class="channel-card">
-              <div class="channel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </div>
-              <div>
-                <div class="channel-meta">Google Meet / Email</div>
-                <div class="channel-value">s.mithrakhanth@gmail.com</div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Right Column: Smart Discovery Form -->
-          <div class="booking-form-card reveal">
-            <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:1.25rem;">
-              Book Your 15-Minute Discovery Sync
-            </h3>
-
-            <form id="discovery-sync-form">
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="lead-name">Your Name</label>
-                  <input id="lead-name" type="text" class="form-input" placeholder="e.g., Karthik S" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="lead-company">Company / Brand Name</label>
-                  <input id="lead-company" type="text" class="form-input" placeholder="e.g., Sri Lakshmi Foods" required />
-                </div>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="lead-industry">Industry</label>
-                  <select id="lead-industry" class="form-select" required>
-                    <option value="Food & FMCG Manufacturing">Food &amp; FMCG Manufacturing</option>
-                    <option value="Textiles & Garments">Textiles &amp; Garments</option>
-                    <option value="Cosmetics & Skincare Brands">Cosmetics &amp; Skincare Brands</option>
-                    <option value="Jewellery & Retail">Jewellery &amp; Retail</option>
-                    <option value="Logistics & Healthcare / Clinics">Logistics &amp; Healthcare / Clinics</option>
-                    <option value="Solar & B2B Services">Solar &amp; B2B Services</option>
-                    <option value="Other / Custom Engineering">Other / Custom Engineering</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="lead-language">Preferred Language</label>
-                  <select id="lead-language" class="form-select" required>
-                    <option value="English">English</option>
-                    <option value="Tamil (தமிழ்)">Tamil (தமிழ்)</option>
-                    <option value="Hindi (हिंदी)">Hindi (हिंदी)</option>
-                    <option value="Malayalam (മലയാളം)">Malayalam (മലയാളം)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="lead-contact">WhatsApp Number or Email for 15-Min Google Meet Invite</label>
-                <input id="lead-contact" type="text" class="form-input" placeholder="+91 XXXXX XXXXX or name@company.com" required />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="lead-bottleneck">What manual process takes the most time right now?</label>
-                <textarea id="lead-bottleneck" class="form-textarea" placeholder="e.g., Replying to Instagram DMs, updating Excel stock logs, or manual dealer order tracking..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
-                Request 15-Min Sync
-              </button>
-
-              <div id="form-feedback" class="form-feedback" role="status">
-                WhatsApp consultation opened with your workflow summary. Prefer email instead?
-                <a id="email-fallback-link" href="mailto:s.mithrakhanth@gmail.com" style="color:var(--accent-gold); font-weight:600; text-decoration:underline;">Send via Email</a>.
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- =======================================================================
-       SECTION 9: FOOTER
-       ======================================================================= -->
   <footer class="exec-footer">
     <div class="container footer-inner">
       <div class="footer-top">
         <div>
-          <strong style="color:var(--text-primary);">Mithran Automations</strong>
+          <strong style="color:var(--text-primary);">Mithran <span class="brand-gradient-text">Automations</span></strong>
           <span style="color:var(--text-muted); margin-left:0.5rem;">· AI &amp; Business Process Automation</span>
         </div>
-
         <div class="footer-links">
-          <a href="#solutions">Solutions</a>
-          <a href="#industries">Industries</a>
+          <a href="solutions.html">Solutions</a>
+          <a href="industries.html">Industries</a>
+          <a href="about.html">About</a>
           <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="mailto:s.mithrakhanth@gmail.com">Email</a>
         </div>
       </div>
-
       <div class="footer-bottom">
         <span>&copy; Mithran Automations · AI &amp; Business Process Automation</span>
         <span>Interactive workflow previews demonstrate simulated automation flows.</span>
@@ -610,7 +262,9 @@
     </div>
   </footer>
 
-  <script src="js/three-scene.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/three-scene.js?v=5"></script>
+  <script src="js/transitions.js?v=5"></script>
+  <script src="js/ai-agent.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

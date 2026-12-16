@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industries | Mithran Automations</title>
+  <meta name="description" content="Industry Solution Blueprints for Food &amp; FMCG Manufacturing, Textiles &amp; Garments, Cosmetics, Jewellery &amp; Retail, Logistics &amp; Healthcare, and Solar &amp; B2B Services." />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <script src="vendor/three.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'"></script>
+  <script src="vendor/gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
+  <script src="vendor/ScrollTrigger.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'"></script>
+  <script src="vendor/lenis.min.js"></script>
+</head>
+<body>
+  <div id="page-curtain" class="page-transition-curtain" aria-hidden="true"><div class="curtain-beam"></div></div>
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <header class="exec-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-text-group">
+          <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
+          <span class="brand-handle">@mithran.automation</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="solutions.html" class="nav-link">Solutions</a></li>
+          <li><a href="industries.html" class="nav-link active">Industries</a></li>
+          <li><a href="about.html" class="nav-link">About Mithran</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark Reader Mode">
+          <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp</a>
+        <a href="contact.html" class="btn btn-primary">Book 15-Min Sync</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+  <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div>
+      <div class="mobile-nav-header">
+        <span class="brand-wordmark">Mithran <span class="brand-gradient-text">Automation</span></span>
+        <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close Menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="solutions.html" class="mobile-nav-link">Solutions</a></li>
+        <li><a href="industries.html" class="mobile-nav-link">Industries</a></li>
+        <li><a href="about.html" class="mobile-nav-link">About Mithran</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:0.65rem;">
+      <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp (+91 9342915874)</a>
+      <a href="contact.html" class="btn btn-primary" style="text-align:center;">Book 15-Min Sync</a>
+    </div>
+  </aside>
+
+  <main class="content-layer">
+    <section class="page-hero-pad">
+      <div class="container">
+        <div class="section-header gsap-hero" style="margin-bottom:0;">
+          <span class="mono-pill">02 · Industry Solution Blueprints</span>
+          <h1 class="section-title" style="font-size:2.75rem;">
+            How Automation Applies to <span class="brand-gradient-text">Your Sector</span>
+          </h1>
+          <div class="glow-beam"></div>
+          <p class="section-subtitle">
+            Structured solution blueprints tailored to real operational bottlenecks across manufacturing, retail, healthcare, and B2B services.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" style="padding-top:1rem;">
+      <div class="container">
+        <div class="industry-tabs gsap-reveal" role="tablist" aria-label="Industry Solution Blueprints">
+          <button class="industry-tab-btn active" type="button" data-industry="fmcg">Food &amp; FMCG Manufacturing</button>
+          <button class="industry-tab-btn" type="button" data-industry="textiles">Textiles &amp; Garments</button>
+          <button class="industry-tab-btn" type="button" data-industry="cosmetics">Cosmetics &amp; Skincare</button>
+          <button class="industry-tab-btn" type="button" data-industry="jewellery">Jewellery &amp; Retail</button>
+          <button class="industry-tab-btn" type="button" data-industry="healthcare">Logistics &amp; Healthcare</button>
+          <button class="industry-tab-btn" type="button" data-industry="solar">Solar &amp; B2B Services</button>
+        </div>
+
+        <div class="blueprint-panel gsap-reveal">
+          <div class="blueprint-top">
+            <div>
+              <span class="mono-tag" id="bp-sector-tag">MANUFACTURING PIPELINE</span>
+              <h2 id="bp-sector-title" style="font-size:1.5rem; font-weight:700; margin-top:0.5rem;">Food &amp; FMCG Manufacturing</h2>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Discuss This Blueprint</a>
+          </div>
+
+          <div class="blueprint-grid">
+            <div class="blueprint-col">
+              <span class="blueprint-col-label">01 · Manual Bottleneck</span>
+              <h3>Operational Challenge</h3>
+              <p id="bp-challenge"></p>
+            </div>
+            <div class="blueprint-col">
+              <span class="blueprint-col-label">02 · Automated Blueprint</span>
+              <h3>System Architecture</h3>
+              <p id="bp-architecture"></p>
+            </div>
+            <div class="blueprint-col">
+              <span class="blueprint-col-label">03 · Business Outcome</span>
+              <h3>Operational Clarity</h3>
+              <p id="bp-outcome"></p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="about.html" class="btn btn-secondary btn-lg">Meet Mithran &amp; Our Process &rarr;</a>
+          <a href="contact.html" class="btn btn-primary btn-lg">Book 15-Min Discovery Sync</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="exec-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <strong style="color:var(--text-primary);">Mithran <span class="brand-gradient-text">Automations</span></strong>
+          <span style="color:var(--text-muted); margin-left:0.5rem;">· AI &amp; Business Process Automation</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="solutions.html">Solutions</a>
+          <a href="about.html">About</a>
+          <a href="https://wa.me/919342915874" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://ig.me/m/mithran.automation" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:s.mithrakhanth@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Mithran Automations · AI &amp; Business Process Automation</span>
+        <span>Interactive workflow previews demonstrate simulated automation flows.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/three-scene.js?v=5"></script>
+  <script src="js/transitions.js?v=5"></script>
+  <script src="js/ai-agent.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+</body>
+</html>
