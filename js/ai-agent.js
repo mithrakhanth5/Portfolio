@@ -105,7 +105,7 @@ function initWebsiteAIAgent() {
   const isLiveServer = Boolean(window.MITHRAN_CONFIG.AGENT_API_URL);
   if (modeLabel) {
     modeLabel.textContent = isLiveServer
-      ? 'LIVE AGENT · SHEETS + TELEGRAM'
+      ? 'ONLINE · EN / TA / HI / ML'
       : 'SIMULATED DEMO · EN / TA / HI / ML';
   }
 
