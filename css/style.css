@@ -1331,6 +1331,7 @@ body {
   display: none;
   flex-direction: column;
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .ai-widget-panel.active {
@@ -1371,6 +1372,7 @@ body {
   flex: 1;
   padding: 1rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;

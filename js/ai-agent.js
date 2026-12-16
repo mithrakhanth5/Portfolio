@@ -58,7 +58,7 @@ function initWebsiteAIAgent() {
       </button>
     </div>
 
-    <div id="ai-widget-panel" class="ai-widget-panel" role="dialog" aria-label="Mithran AI Automation Consultant">
+    <div id="ai-widget-panel" class="ai-widget-panel" data-lenis-prevent role="dialog" aria-label="Mithran AI Automation Consultant">
       <div class="ai-widget-header">
         <div>
           <div class="ai-widget-title">Mithran AI Consultant</div>
@@ -67,7 +67,7 @@ function initWebsiteAIAgent() {
         <button id="ai-widget-close" class="ai-widget-close" type="button" aria-label="Close AI Chat">&times;</button>
       </div>
 
-      <div id="ai-widget-messages" class="ai-widget-messages">
+      <div id="ai-widget-messages" class="ai-widget-messages" data-lenis-prevent>
         <div class="ai-msg bot">
           Welcome to Mithran Automations! Which language do you prefer to continue in?<br/>
           <strong>English</strong> · <strong>தமிழ்</strong> · <strong>हिंदी</strong> · <strong>മലയാളം</strong>
@@ -142,6 +142,14 @@ function initWebsiteAIAgent() {
     panel.classList.remove('active');
     if (mascotBubble) mascotBubble.classList.remove('hidden');
   });
+
+  // Prevent scroll events inside the AI chat panel from scrolling the background page
+  panel.addEventListener('wheel', (e) => {
+    e.stopPropagation();
+  }, { passive: true });
+  panel.addEventListener('touchmove', (e) => {
+    e.stopPropagation();
+  }, { passive: true });
 
   chips.forEach(chip => {
     chip.addEventListener('click', () => {
