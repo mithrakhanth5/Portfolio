@@ -39,15 +39,18 @@ function initWebsiteAIAgent() {
 
       <div id="ai-widget-messages" class="ai-widget-messages">
         <div class="ai-msg bot">
-          Hi, I'm Mithran's automation assistant. Which workflow are you looking to automate—Instagram/WhatsApp DMs, Google Sheets tracking, or order updates?
+          Welcome to Mithran Automations! Which language do you prefer to continue in?<br/>
+          <strong>English</strong> · <strong>தமிழ்</strong> · <strong>हिंदी</strong> · <strong>മലയാളം</strong>
         </div>
       </div>
 
       <div class="ai-quick-chips">
-        <button type="button" class="ai-chip" data-prompt="Automate Instagram & WhatsApp DMs">IG / WhatsApp Bot</button>
-        <button type="button" class="ai-chip" data-prompt="Sync leads to Google Sheets & Telegram">Sheets + Telegram</button>
+        <button type="button" class="ai-chip" data-prompt="Continue in English">English</button>
+        <button type="button" class="ai-chip" data-prompt="தமிழில் தொடரவும்">தமிழ்</button>
+        <button type="button" class="ai-chip" data-prompt="हिंदी में बात करें">हिंदी</button>
+        <button type="button" class="ai-chip" data-prompt="മലയാളത്തിൽ തുടരുക">മലയാളം</button>
         <button type="button" class="ai-chip" data-prompt="Tell me about the DataDrone Cybersecurity Workshop">Cyber Workshop</button>
-        <button type="button" class="ai-chip" data-prompt="Book a 15-min Google Meet">Book 15-Min Sync</button>
+        <button type="button" class="ai-chip" data-prompt="I want to automate my business workflows">Automate Business</button>
       </div>
 
       <form id="ai-widget-form" class="ai-widget-input-row">
@@ -108,10 +111,36 @@ function initWebsiteAIAgent() {
     sendMessage(text);
   });
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatBotHtml(text) {
+    const escaped = escapeHtml(text);
+    const withLinks = escaped.replace(
+      /(https?:\/\/[^\s<]+)/g,
+      '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;word-break:break-all;">$1</a>'
+    ).replace(/\n/g, '<br/>');
+
+    const formMatch = text.match(/https:\/\/docs\.google\.com\/forms\/[^\s]+/);
+    if (formMatch) {
+      return `${withLinks}<div style="margin-top:0.65rem;"><a href="${escapeHtml(formMatch[0])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.78rem;width:100%;">Open Registration Form &rarr;</a></div>`;
+    }
+    return withLinks;
+  }
+
   function appendMsg(role, text) {
     const div = document.createElement('div');
     div.className = `ai-msg ${role}`;
-    div.textContent = text;
+    if (role === 'bot') {
+      div.innerHTML = formatBotHtml(text);
+    } else {
+      div.textContent = text;
+    }
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
     return div;
@@ -147,8 +176,8 @@ function initWebsiteAIAgent() {
     setTimeout(() => {
       const lower = text.toLowerCase();
       let reply = '';
-      if (lower.includes('cyber') || lower.includes('workshop') || lower.includes('qualys') || lower.includes('datadrone')) {
-        reply = 'DataDrone 100-Day Qualys Certified Cybersecurity Expert Program ($150 all-inclusive): includes hands-on sandbox, 19 Qualys certifications, 1,341 practice questions, and a work-experience letter. Message +91 9342915874 on WhatsApp to register!';
+      if (lower.includes('cyber') || lower.includes('workshop') || lower.includes('qualys') || lower.includes('datadrone') || lower.includes('link')) {
+        reply = `Welcome to the DataDrone 100-Day Qualys Certified Cybersecurity Expert program! Here is what you get for just $150 all-inclusive:\n- Hands-on sandbox environment to practice real-world skills\n- Preparation for 19 Qualys certifications\n- 1,341 practice questions to test your knowledge\n- A work-experience letter included upon completion\n\nYou can register for the workshop here: https://docs.google.com/forms/d/e/1FAIpQLSdBuwBW55-RRs-RecVp9oAX8KOQh5H7xYlKcaMXjkRrMFaQ7Q/viewform?usp=header\n\nPlease reply with 👍 or type "filled" or "registered" once you complete the form!`;
       } else if (lower.includes('book') || lower.includes('meet') || lower.includes('sync')) {
         reply = 'You can book a 15-Min Google Meet on the Contact page or message +91 9342915874 directly on WhatsApp.';
       } else if (lower.includes('sheet') || lower.includes('telegram')) {

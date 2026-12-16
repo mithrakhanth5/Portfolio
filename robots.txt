@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mithrakhanth5.github.io/Portfolio/sitemap.xml
