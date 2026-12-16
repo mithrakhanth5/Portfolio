@@ -157,47 +157,75 @@ function initIndustryBlueprints() {
   if (!tabBtns.length) return;
 
   const blueprints = {
+    textiles: {
+      sector: '1. Textiles, Spinning & Garments (Tiruppur · Coimbatore · Karur)',
+      tag: 'SOUTH INDIA APPAREL HUB',
+      challenge: 'Tracking spinning, dyeing, cutting, stitching, and packing stages manually while wholesale buyers wait hours for catalog and MOQ responses.',
+      architecture: 'Stage-wise order status tracker synced with yarn/fabric inventory alerts, paired with an instant multilingual Instagram & WhatsApp wholesale catalog bot.',
+      outcome: 'Real-time visibility across factory stages and 24/7 Tamil/English/Hindi responses to domestic & export enquiries.'
+    },
     fmcg: {
-      sector: 'Food & FMCG Manufacturing',
-      tag: 'MANUFACTURING PIPELINE',
+      sector: '2. Food Processing, Spices & FMCG (Erode · Madurai · Kochi)',
+      tag: 'MANUFACTURING & DISTRIBUTION',
       challenge: 'Excel production logs, delayed dealer order confirmations, and raw material stock blind spots across daily shifts.',
       architecture: 'Daily batch & production tracking dashboard connected to automated low-stock threshold alerts, plus structured dealer order & dispatch updates via WhatsApp.',
-      outcome: 'Centralized production visibility, faster dealer order turnaround, and zero manual spreadsheet copy-pasting between factory floor and dispatch.'
+      outcome: 'Centralized production visibility, faster dealer order turnaround, and zero manual spreadsheet copy-pasting.'
     },
-    textiles: {
-      sector: 'Textiles & Garments',
-      tag: 'APPAREL & WHOLESALE',
-      challenge: 'Tracking cutting, stitching, and packing stages manually while wholesale buyers wait hours for catalog and MOQ responses.',
-      architecture: 'Stage-wise order status tracker synced with fabric/accessory inventory alerts, paired with an instant Instagram & WhatsApp wholesale catalog assistant.',
-      outcome: 'Real-time visibility across production stages and 24/7 multilingual responses to wholesale enquiries.'
-    },
-    cosmetics: {
-      sector: 'Cosmetics & Skincare Brands',
-      tag: 'D2C & BRAND GROWTH',
-      challenge: 'Missed Instagram DMs asking about product shades, ingredients, MOQ, and sample orders during peak campaigns.',
-      architecture: 'Instant DM auto-reply powered by multilingual AI, capturing buyer interest and explicit opt-in consent before delivering the WhatsApp catalog and shade guide.',
-      outcome: 'Every campaign DM receives an immediate, helpful response while capturing structured buyer leads into your CRM.'
+    auto: {
+      sector: '3. Automotive, EV, Pumps & Precision Engineering (Chennai · Hosur · Coimbatore)',
+      tag: 'INDUSTRIAL & OEM SUPPLY',
+      challenge: 'Manual vendor RFQ follow-ups, machine downtime reporting delays, and scattered service/warranty ticket tracking.',
+      architecture: 'Automated vendor RFQ & dispatch notifications, Google Sheets + Telegram floor-alert pipelines, and structured warranty/service intake bots.',
+      outcome: 'Faster supplier coordination and structured service intake without chasing spreadsheets or phone calls.'
     },
     jewellery: {
-      sector: 'Jewellery & Retail',
+      sector: '4. Jewellery & Gold Retail (Thrissur · Coimbatore · Chennai)',
       tag: 'HIGH-TOUCH RETAIL',
-      challenge: 'High-volume festive and collection enquiries overwhelming staff, leading to slow replies and missed showroom appointments.',
-      architecture: 'Instant price and collection enquiry assistant on Instagram/WhatsApp with automated showroom appointment booking and CRM lead tagging.',
-      outcome: 'Consistent, attentive customer experience around the clock with qualified showroom visits booked directly.'
+      challenge: 'High-volume festive, bridal, and daily-rate enquiries overwhelming staff, leading to slow DM replies and missed showroom visits.',
+      architecture: 'Instant collection & custom-order enquiry assistant on Instagram/WhatsApp with automated showroom appointment booking and CRM lead tagging.',
+      outcome: 'Attentive 24/7 customer engagement in Tamil, Malayalam, and English with qualified showroom visits booked directly.'
     },
     healthcare: {
-      sector: 'Logistics & Healthcare / Clinics',
-      tag: 'OPERATIONS & SCHEDULING',
-      challenge: 'High volume of repetitive shipment status calls, patient appointment reminders, and manual intake questionnaires.',
-      architecture: 'Automated booking and status-lookup workflows, structured digital intake forms, and instant team notifications via Telegram or WhatsApp.',
-      outcome: 'Reduced front-desk call load and timely, automated updates for patients and logistics partners.'
+      sector: '5. Healthcare, Multi-Specialty Clinics & Ayurveda (Kochi · Chennai · Bengaluru)',
+      tag: 'CLINICS & WELLNESS',
+      challenge: 'High volume of repetitive appointment booking calls, lab report status checks, and manual patient intake forms.',
+      architecture: 'Automated appointment scheduling and status-lookup workflows, structured digital intake forms, and instant doctor/front-desk Telegram/WhatsApp alerts.',
+      outcome: 'Reduced front-desk call load and timely, automated appointment reminders for patients.'
+    },
+    cosmetics: {
+      sector: '6. Cosmetics, Personal Care & Herbal D2C Brands (South India)',
+      tag: 'D2C & BRAND GROWTH',
+      challenge: 'Missed Instagram DMs asking about skin types, product shades, ingredients, MOQ, and sample orders during campaigns.',
+      architecture: 'Instant DM auto-reply powered by multilingual AI, capturing buyer interest and explicit opt-in consent before delivering the WhatsApp catalog.',
+      outcome: 'Every campaign DM receives an immediate, helpful response while capturing structured buyer leads into Google Sheets.'
     },
     solar: {
-      sector: 'Solar & B2B Services',
-      tag: 'B2B LEAD QUALIFICATION',
-      challenge: 'Unqualified enquiries without roof size, monthly load, or location details, causing slow manual quote follow-ups.',
+      sector: '7. Solar, Pumps & Renewable Energy (Coimbatore · Tamil Nadu · Kerala)',
+      tag: 'CLEAN TECH & B2B',
+      challenge: 'Unqualified enquiries without roof size, kW load, or district details, causing slow manual site-visit scheduling.',
       architecture: 'Automated requirement qualification flow (roof type, kW load, district), instant Google Sheets CRM sync, and 15-minute discovery call scheduling.',
-      outcome: 'Sales teams spend time only on pre-qualified B2B prospects with complete technical requirements ready.'
+      outcome: 'Engineering and sales teams spend time only on pre-qualified prospects with complete technical requirements ready.'
+    },
+    it: {
+      sector: '8. IT, SaaS & Digital Agencies (Bengaluru · Chennai · Hyderabad)',
+      tag: 'TECH & B2B SERVICES',
+      challenge: 'Slow inbound lead qualification, manual onboarding checklists, and disconnected CRM/Slack/Telegram client notifications.',
+      architecture: 'AI-powered website & social lead qualifier integrated with n8n, REST APIs, automated onboarding forms, and instant Telegram/CRM sync.',
+      outcome: 'Zero missed inbound leads and streamlined client onboarding pipelines.'
+    },
+    logistics: {
+      sector: '9. Logistics, Cold Chain & Export-Import (Chennai · Kochi · Tuticorin)',
+      tag: 'PORT & SUPPLY CHAIN',
+      challenge: 'Constant shipment status phone calls, manual LR/AWB updates, and delayed customs/warehouse exception alerts.',
+      architecture: 'Automated shipment status lookup on WhatsApp, structured dispatch alerts, and real-time exception notifications to operations teams via Telegram.',
+      outcome: 'Reduced status-inquiry calls and instant visibility on dispatch milestones.'
+    },
+    education: {
+      sector: '10. Education, Coaching & EdTech Institutes (Coimbatore · Chennai · Kerala)',
+      tag: 'ADMISSIONS & TRAINING',
+      challenge: 'Hundreds of seasonal admission DMs, course fee questions, and manual counselling follow-ups.',
+      architecture: 'Multilingual AI admissions counselor on Instagram & WhatsApp capturing student stream, city, and opt-in consent directly into Google Sheets.',
+      outcome: 'Instant 24/7 parent & student responses with organized counsellor follow-up lists.'
     }
   };
 
@@ -225,7 +253,7 @@ function initIndustryBlueprints() {
     });
   });
 
-  renderBlueprint('fmcg');
+  renderBlueprint('textiles');
 }
 
 /* ==========================================================================
