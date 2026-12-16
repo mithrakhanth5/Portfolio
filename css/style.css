@@ -966,7 +966,7 @@ body {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
   gap: 3.5rem;
-  align-items: center;
+  align-items: start;
 }
 
 .founder-card {
@@ -1121,12 +1121,21 @@ body {
   grid-template-columns: 0.9fr 1.1fr;
   gap: 2.5rem;
   align-items: start;
+  padding-bottom: 5.5rem;
 }
 
 .contact-channels {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+@media (min-width: 1025px) {
+  .founder-card,
+  .contact-channels {
+    position: sticky;
+    top: 96px;
+  }
 }
 
 .channel-card {
