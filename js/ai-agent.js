@@ -121,14 +121,18 @@ function initWebsiteAIAgent() {
 
   function formatBotHtml(text) {
     const escaped = escapeHtml(text);
-    const withLinks = escaped.replace(
-      /(https?:\/\/[^\s<]+)/g,
-      '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;word-break:break-all;">$1</a>'
-    ).replace(/\n/g, '<br/>');
+    const withLinks = escaped
+      .replace(/(https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+)/g, (rawUrl) => {
+        const cleanUrl = rawUrl.replace(/[.,!?;:)]+$/, '');
+        const trailing = rawUrl.slice(cleanUrl.length);
+        return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);font-weight:600;text-decoration:underline;word-break:break-all;">${cleanUrl}</a>${trailing}`;
+      })
+      .replace(/\n/g, '<br/>');
 
-    const formMatch = text.match(/https:\/\/docs\.google\.com\/forms\/[^\s]+/);
+    const formMatch = text.match(/https:\/\/docs\.google\.com\/forms\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+/);
     if (formMatch) {
-      return `${withLinks}<div style="margin-top:0.65rem;"><a href="${escapeHtml(formMatch[0])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.78rem;width:100%;">Open Registration Form &rarr;</a></div>`;
+      const formUrl = formMatch[0].replace(/[.,!?;:)]+$/, '');
+      return `${withLinks}<div style="margin-top:0.75rem;"><a href="${escapeHtml(formUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem;width:100%;">Open Registration Form &rarr;</a></div>`;
     }
     return withLinks;
   }
