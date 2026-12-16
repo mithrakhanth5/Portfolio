@@ -23,10 +23,40 @@ document.addEventListener('DOMContentLoaded', () => {
 function initWebsiteAIAgent() {
   // Inject floating AI widget DOM so it works across all separate pages
   const widgetHtml = `
-    <button id="ai-widget-launcher" class="ai-widget-launcher" type="button" aria-label="Open Mithran AI Consultant">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-      <span>AI Consultant</span>
-    </button>
+    <div class="ai-mascot-wrap">
+      <div id="ai-mascot-bubble" class="ai-mascot-bubble" role="button" tabindex="0" aria-label="Chat with Mithran AI Assistant">
+        <span>Hi! Need automation? Let's chat 👋</span>
+      </div>
+
+      <button id="ai-widget-launcher" class="ai-widget-launcher" type="button" aria-label="Open Mithran AI Consultant">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Antenna -->
+          <line x1="32" y1="8" x2="32" y2="15" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="7" r="3.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+          <!-- Ears -->
+          <rect x="11" y="26" width="5" height="10" rx="2.5" fill="#E0F2FE"/>
+          <rect x="48" y="26" width="5" height="10" rx="2.5" fill="#E0F2FE"/>
+          <!-- Head -->
+          <rect x="15" y="15" width="34" height="28" rx="11" fill="#FFFFFF"/>
+          <!-- Visor -->
+          <rect x="19" y="21" width="26" height="15" rx="7" fill="#0F172A"/>
+          <!-- Blinking Eyes -->
+          <g class="bot-eyes">
+            <circle cx="26.5" cy="28.5" r="2.7" fill="#38BDF8"/>
+            <circle cx="37.5" cy="28.5" r="2.7" fill="#38BDF8"/>
+          </g>
+          <!-- Smile -->
+          <path d="M27 33.5C28.5 35.2 35.5 35.2 37 33.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+          <!-- Body -->
+          <rect x="21" y="45" width="22" height="11" rx="5.5" fill="#FFFFFF"/>
+          <!-- Waving Cartoon Hand -->
+          <g class="bot-arm-wave">
+            <path d="M44 46C49 43 52 38 51 33" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="51" cy="31.5" r="3" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </button>
+    </div>
 
     <div id="ai-widget-panel" class="ai-widget-panel" role="dialog" aria-label="Mithran AI Automation Consultant">
       <div class="ai-widget-header">
@@ -63,6 +93,7 @@ function initWebsiteAIAgent() {
   document.body.insertAdjacentHTML('beforeend', widgetHtml);
 
   const launcher = document.getElementById('ai-widget-launcher');
+  const mascotBubble = document.getElementById('ai-mascot-bubble');
   const panel = document.getElementById('ai-widget-panel');
   const closeBtn = document.getElementById('ai-widget-close');
   const messagesEl = document.getElementById('ai-widget-messages');
@@ -86,15 +117,30 @@ function initWebsiteAIAgent() {
 
   const history = [];
 
-  launcher.addEventListener('click', () => {
+  function toggleChat() {
     panel.classList.toggle('active');
+    if (mascotBubble) {
+      mascotBubble.classList.toggle('hidden', panel.classList.contains('active'));
+    }
     if (panel.classList.contains('active')) {
       setTimeout(() => input.focus(), 100);
     }
-  });
+  }
+
+  launcher.addEventListener('click', toggleChat);
+  if (mascotBubble) {
+    mascotBubble.addEventListener('click', toggleChat);
+    mascotBubble.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleChat();
+      }
+    });
+  }
 
   closeBtn.addEventListener('click', () => {
     panel.classList.remove('active');
+    if (mascotBubble) mascotBubble.classList.remove('hidden');
   });
 
   chips.forEach(chip => {
