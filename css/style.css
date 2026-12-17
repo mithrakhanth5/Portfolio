@@ -9,11 +9,11 @@
 :root {
   /* White Primary Executive Theme (Default) */
   --bg-canvas: #FFFFFF;
-  --bg-surface: #F8FAFC;
-  --bg-surface-elevated: #F1F5F9;
-  --bg-nav: rgba(255, 255, 255, 0.9);
+  --bg-surface: rgba(248, 250, 252, 0.88);
+  --bg-surface-elevated: rgba(241, 245, 249, 0.92);
+  --bg-nav: rgba(255, 255, 255, 0.88);
   --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(2, 132, 199, 0.4);
+  --border-strong: rgba(2, 132, 199, 0.34);
 
   --accent-cyan: #0284C7;
   --accent-blue: #0077FF;
@@ -120,7 +120,7 @@ body {
   margin: 1.5rem 0;
 }
 
-/* 3D WebGL Background Canvas */
+/* 3D WebGL Background Canvas + Atmospheric Readability Sync */
 #webgl-canvas-container {
   position: fixed;
   inset: 0;
@@ -128,6 +128,22 @@ body {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 54% at 85% 14%, rgba(2, 132, 199, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 46% at 12% 84%, rgba(0, 119, 255, 0.06) 0%, transparent 65%);
+}
+
+#webgl-canvas-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 68% 72% at 30% 44%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.32) 58%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+
+[data-theme="dark"] #webgl-canvas-container::after {
+  background: radial-gradient(ellipse 68% 72% at 30% 44%, rgba(17, 24, 39, 0.76) 0%, rgba(17, 24, 39, 0.28) 60%, transparent 100%);
+}
   opacity: 0.3;
 }
 
