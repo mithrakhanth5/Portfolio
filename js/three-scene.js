@@ -56,9 +56,9 @@ class AutomationMeshScene {
     const spreadY = 10;
     const spreadZ = 8;
 
-    const nodeGeo = new THREE.SphereGeometry(0.058, 12, 12);
-    const cyanMat = new THREE.MeshBasicMaterial({ color: this.colors.cyan, transparent: true, opacity: 0.45 });
-    const blueMat = new THREE.MeshBasicMaterial({ color: this.colors.blue, transparent: true, opacity: 0.45 });
+    const nodeGeo = new THREE.SphereGeometry(0.062, 12, 12);
+    const cyanMat = new THREE.MeshBasicMaterial({ color: this.colors.cyan, transparent: true, opacity: 0.6 });
+    const blueMat = new THREE.MeshBasicMaterial({ color: this.colors.blue, transparent: true, opacity: 0.6 });
 
     for (let i = 0; i < nodeCount; i++) {
       const x = (Math.random() - 0.5) * spreadX;
@@ -88,7 +88,7 @@ class AutomationMeshScene {
     this.lineMat = new THREE.LineBasicMaterial({
       color: this.colors.blue,
       transparent: true,
-      opacity: 0.13
+      opacity: 0.19
     });
 
     this.networkLines = new THREE.LineSegments(lineGeo, this.lineMat);
@@ -130,10 +130,10 @@ class AutomationMeshScene {
 
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     this.particleMat = new THREE.PointsMaterial({
-      size: 0.048,
+      size: 0.052,
       color: this.colors.cyan,
       transparent: true,
-      opacity: 0.2
+      opacity: 0.26
     });
 
     this.particles = new THREE.Points(geo, this.particleMat);
@@ -143,7 +143,7 @@ class AutomationMeshScene {
   setTheme(isDark) {
     if (!this.scene) return;
     this.scene.fog.color.setHex(isDark ? this.colors.fogDark : this.colors.fogLight);
-    if (this.lineMat) this.lineMat.opacity = isDark ? 0.18 : 0.13;
+    if (this.lineMat) this.lineMat.opacity = isDark ? 0.22 : 0.19;
   }
 
   bindEvents() {

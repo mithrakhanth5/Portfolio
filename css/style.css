@@ -24,9 +24,9 @@
   --accent-whatsapp-dim: rgba(22, 163, 74, 0.1);
 
   --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #475569;
-  --text-dim: #64748B;
+  --text-secondary: #1E293B;
+  --text-muted: #334155;
+  --text-dim: #475569;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
@@ -37,7 +37,7 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
   --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-card: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 14px 36px -10px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Soft Dark Slate Theme (Subtle contrast from White Primary) */
@@ -128,17 +128,32 @@ body {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 68% 54% at 85% 14%, rgba(2, 132, 199, 0.10) 0%, transparent 65%),
-    radial-gradient(ellipse 52% 46% at 12% 84%, rgba(0, 119, 255, 0.06) 0%, transparent 65%);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 70% 56% at 86% 12%, rgba(2, 132, 199, 0.12) 0%, transparent 64%),
+    radial-gradient(ellipse 56% 48% at 10% 86%, rgba(0, 119, 255, 0.08) 0%, transparent 64%),
+    radial-gradient(rgba(2, 132, 199, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 
 #webgl-canvas-container::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 68% 72% at 30% 44%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.32) 58%, rgba(255, 255, 255, 0.04) 100%);
+  background: radial-gradient(ellipse 66% 68% at 30% 42%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.22) 56%, rgba(255, 255, 255, 0.02) 100%);
   pointer-events: none;
+}
+
+.arch-card,
+.hub-card,
+.capability-card,
+.process-card,
+.blueprint-panel,
+.founder-card,
+.channel-card,
+.booking-form-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 [data-theme="dark"] #webgl-canvas-container::after {
