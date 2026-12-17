@@ -318,9 +318,43 @@ ${payload.bottleneck}`;
 /* ==========================================================================
    7. Cookie Consent Banner (Shown on First Visit Across All Pages)
    ========================================================================== */
+function reportAcceptedVisit() {
+  const consent = localStorage.getItem('mithran_cookie_consent_v2');
+  if (consent !== 'accepted') return;
+  if (sessionStorage.getItem('mithran_visit_logged') === '1') return;
+
+  const base = window.MITHRAN_CONFIG && window.MITHRAN_CONFIG.RENDER_API_BASE;
+  if (!base) return;
+  sessionStorage.setItem('mithran_visit_logged', '1');
+
+  let refHost = 'Direct';
+  if (document.referrer) {
+    try { refHost = new URL(document.referrer).hostname || 'Direct'; } catch {}
+  }
+
+  try {
+    fetch(`${base.replace(/\/$/, '')}/api/visit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        page: window.location.pathname || '/',
+        referrer: refHost,
+        language: localStorage.getItem('mithran_lang') || 'en',
+        screen: `${window.innerWidth}x${window.innerHeight}`
+      }),
+      keepalive: true
+    }).catch(() => {});
+  } catch {}
+}
+
 function initCookieConsent() {
   const storageKey = 'mithran_cookie_consent_v2';
-  if (localStorage.getItem(storageKey)) return;
+  const existing = localStorage.getItem(storageKey);
+  if (existing === 'accepted') {
+    reportAcceptedVisit();
+    return;
+  }
+  if (existing) return;
 
   const bannerHtml = `
     <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Preferences">
@@ -351,6 +385,9 @@ function initCookieConsent() {
   function saveConsent(value) {
     localStorage.setItem(storageKey, value);
     document.cookie = `${storageKey}=${value}; path=/; max-age=31536000; SameSite=Lax`;
+    if (value === 'accepted') {
+      reportAcceptedVisit();
+    }
     if (banner) {
       banner.style.opacity = '0';
       banner.style.transform = 'translateY(12px)';

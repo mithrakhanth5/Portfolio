@@ -595,7 +595,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Enforce allowed browser origin and rate limit on mutating API routes
-  if (req.method === 'POST' && (path === '/api/chat' || path === '/api/lead')) {
+  if (req.method === 'POST' && (path === '/api/chat' || path === '/api/lead' || path === '/api/visit')) {
     if (!isOriginAllowed(origin)) {
       return sendJson(res, 403, { error: 'Origin not allowed' }, origin);
     }
@@ -754,6 +754,79 @@ const server = http.createServer(async (req, res) => {
         `Route: POST /api/lead\nError: ${err.message}`
       );
       return sendJson(res, 500, { error: 'Failed to save lead' }, origin);
+    }
+  }
+
+  // POST /api/visit — Temporary consent-gated device & approx location Telegram alert
+  if (req.method === 'POST' && path === '/api/visit') {
+    if (process.env.ENABLE_VISIT_ALERTS === '0') {
+      return sendJson(res, 200, { ok: true, disabled: true }, origin);
+    }
+    try {
+      const body = await readBody(req);
+      const ua = String(req.headers['user-agent'] || '');
+      const clientIp = getClientIp(req);
+
+      const isTablet = /ipad|tablet|playbook|silk/i.test(ua);
+      const isMobile = !isTablet && /mobi|android|iphone|ipod|blackberry|iemobile|opera mini/i.test(ua);
+      const device = isTablet ? 'Tablet' : (isMobile ? 'Mobile' : 'Desktop');
+
+      let browser = 'Other';
+      if (/edg\//i.test(ua)) browser = 'Edge';
+      else if (/opr\/|opera/i.test(ua)) browser = 'Opera';
+      else if (/chrome|crios/i.test(ua)) browser = 'Chrome';
+      else if (/firefox|fxios/i.test(ua)) browser = 'Firefox';
+      else if (/safari/i.test(ua)) browser = 'Safari';
+
+      let os = 'Other';
+      if (/android/i.test(ua)) os = 'Android';
+      else if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
+      else if (/windows/i.test(ua)) os = 'Windows';
+      else if (/mac os x|macintosh/i.test(ua)) os = 'macOS';
+      else if (/linux/i.test(ua)) os = 'Linux';
+
+      let approxLocation = 'Unavailable';
+      if (clientIp && clientIp !== 'unknown' && clientIp !== '::1' && clientIp !== '127.0.0.1') {
+        try {
+          const geoRes = await fetch(`https://ipwho.is/${encodeURIComponent(clientIp)}`, {
+            method: 'GET',
+            signal: AbortSignal.timeout(3000)
+          });
+          if (geoRes.ok) {
+            const geo = await geoRes.json();
+            if (geo && geo.success !== false) {
+              const parts = [geo.city, geo.region, geo.country].filter(Boolean);
+              if (parts.length > 0) approxLocation = parts.join(', ');
+            }
+          }
+        } catch {}
+      }
+
+      const page = sanitizeText(body.page || '/', 100);
+      const referrer = sanitizeText(body.referrer || 'Direct', 100);
+      const language = sanitizeText(body.language || 'en', 20);
+      const screen = sanitizeText(body.screen || 'N/A', 30);
+
+      const details = [
+        `Page: ${page}`,
+        `Device: ${device} (${screen})`,
+        `Browser: ${browser}`,
+        `OS: ${os}`,
+        `Approx Location: ${approxLocation}`,
+        `Language: ${language}`,
+        `Source: ${referrer}`
+      ].join('\n');
+
+      await sendTelegramSystemAlert(
+        `visit_${clientIp}`,
+        'WEBSITE VISITOR (Cookies Accepted · Temp)',
+        details,
+        10 * 60 * 1000
+      );
+
+      return sendJson(res, 200, { ok: true }, origin);
+    } catch (err) {
+      return sendJson(res, 200, { ok: false }, origin);
     }
   }
 
