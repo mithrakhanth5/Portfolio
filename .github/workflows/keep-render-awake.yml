@@ -1,0 +1,15 @@
+name: Keep Render Backend Warm
+
+on:
+  schedule:
+    # Ping /health every 12 minutes to reduce Render free-tier cold starts
+    - cron: '*/12 * * * *'
+  workflow_dispatch:
+
+jobs:
+  keep-warm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render /health
+        run: |
+          curl -fsS -m 45 "https://portfolio-yncd.onrender.com/health" > /dev/null || true

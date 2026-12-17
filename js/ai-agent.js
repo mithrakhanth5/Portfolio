@@ -16,7 +16,21 @@ window.MITHRAN_CONFIG = window.MITHRAN_CONFIG || {
   }
 };
 
+function wakeRenderBackend() {
+  const base = window.MITHRAN_CONFIG && window.MITHRAN_CONFIG.RENDER_API_BASE;
+  if (!base) return;
+  try {
+    fetch(`${base.replace(/\/$/, '')}/health`, {
+      method: 'GET',
+      mode: 'cors',
+      cache: 'no-store',
+      keepalive: true
+    }).catch(() => {});
+  } catch {}
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  wakeRenderBackend();
   initWebsiteAIAgent();
 });
 
