@@ -373,26 +373,54 @@ async function invokeInteractionsModel(modelName, department, inputText, previou
   };
 }
 
+const FALLBACK_GEMINI_MODELS = [
+  'gemini-3.6-flash',
+  'gemini-3.8-flash',
+  'gemini-2.5-flash',
+  'gemini-3.5-flash-lite'
+];
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 async function callGemini(department, history, userMessage, previousInteractionId = null) {
   if (!GEMINI_API_KEY) {
     throw new Error('GEMINI_API_KEY not configured');
   }
 
-  let inputText = userMessage;
-  if (!previousInteractionId && history.length > 0) {
+  let contextInputText = userMessage;
+  if (history.length > 0) {
     const recent = history.slice(-6).map(m => `${m.role === 'model' ? 'Assistant' : 'User'}: ${m.text}`).join('\n');
-    inputText = `Recent conversation:\n${recent}\n\nUser: ${userMessage}`;
+    contextInputText = `Recent conversation:\n${recent}\n\nUser: ${userMessage}`;
+  }
+  const primaryInput = previousInteractionId ? userMessage : contextInputText;
+
+  let lastErr = null;
+  // 1. Try primary model (with 1 short retry on transient 503/429/timeout)
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await invokeInteractionsModel(GEMINI_MODEL, department, primaryInput, previousInteractionId);
+    } catch (err) {
+      lastErr = err;
+      console.warn(`Primary model ${GEMINI_MODEL} attempt ${attempt} failed: ${redactSecrets(err.message)}`);
+      if (attempt === 1) await sleep(700);
+    }
   }
 
-  try {
-    return await invokeInteractionsModel(GEMINI_MODEL, department, inputText, previousInteractionId);
-  } catch (err) {
-    if (GEMINI_MODEL !== 'gemini-3.5-flash-lite') {
-      console.warn(`Primary model ${GEMINI_MODEL} failed (${err.message}); falling back to gemini-3.5-flash-lite`);
-      return await invokeInteractionsModel('gemini-3.5-flash-lite', department, inputText, null);
+  // 2. Automatic fallback across healthy Gemini models when primary has high demand (503)
+  for (const fallbackModel of FALLBACK_GEMINI_MODELS) {
+    if (fallbackModel === GEMINI_MODEL) continue;
+    try {
+      console.warn(`Falling back to ${fallbackModel}...`);
+      return await invokeInteractionsModel(fallbackModel, department, contextInputText, null);
+    } catch (err) {
+      lastErr = err;
+      console.warn(`Fallback model ${fallbackModel} failed: ${redactSecrets(err.message)}`);
     }
-    throw err;
   }
+
+  throw lastErr || new Error('All Gemini models failed');
 }
 
 function sendJson(res, statusCode, payload, originHeader) {
@@ -474,20 +502,24 @@ async function runDependencyHealthCheck({ notifyOnFailure = true } = {}) {
     }
   }
 
-  // 3. Check Telegram Bot connectivity
+  // 3. Check Telegram Bot connectivity (retry once on cold-start DNS/socket hiccup)
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
     checks.telegram = { ok: false, detail: 'Telegram credentials missing' };
   } else {
-    try {
-      const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe`, {
-        method: 'GET',
-        signal: AbortSignal.timeout(8000)
-      });
-      checks.telegram = res.ok
-        ? { ok: true, detail: `HTTP ${res.status}` }
-        : { ok: false, detail: `HTTP ${res.status}` };
-    } catch (err) {
-      checks.telegram = { ok: false, detail: redactSecrets(err.message) };
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe`, {
+          method: 'GET',
+          signal: AbortSignal.timeout(10000)
+        });
+        checks.telegram = res.ok
+          ? { ok: true, detail: `HTTP ${res.status}` }
+          : { ok: false, detail: `HTTP ${res.status}` };
+        if (res.ok) break;
+      } catch (err) {
+        checks.telegram = { ok: false, detail: redactSecrets(err.message) };
+      }
+      if (attempt === 1) await sleep(1000);
     }
   }
 
@@ -743,15 +775,17 @@ server.listen(PORT, async () => {
   console.log(`Mithran Website Agent (0-dep Node.js) running on port ${PORT}`);
   const hydrated = await hydrateFromGoogleSheet();
   const health = await runDependencyHealthCheck({ notifyOnFailure: true });
-  const statusSummary = [
-    `Overall: ${health.ok ? 'ALL SYSTEMS OPERATIONAL' : 'DEGRADED'}`,
-    `Website: https://mithran-automation.github.io/`,
-    `Backend: https://portfolio-yncd.onrender.com`,
-    `Sessions Hydrated: ${sessions.size} (${hydrated ? 'OK' : 'Skipped'})`,
-    `Gemini API: ${health.checks.gemini.ok ? 'OK' : 'FAIL'} (${health.checks.gemini.detail})`,
-    `Database Sync: ${health.checks.database.ok ? 'OK' : 'FAIL'} (${health.checks.database.detail})`,
-    `Telegram Bot: ${health.checks.telegram.ok ? 'OK' : 'FAIL'} (${health.checks.telegram.detail})`,
-    `Security Patch: Strict CORS + Security Headers + Rate Limit (${RATE_LIMIT_MAX_REQUESTS}/min) + Auto API Failure Notifier ACTIVE`
-  ].join('\n');
-  await sendTelegramSystemAlert('startup_status', 'MITHRAN AUTOMATIONS — SYSTEM STATUS', statusSummary, 0);
+  if (!health.ok || process.env.SEND_STARTUP_STATUS === '1') {
+    const statusSummary = [
+      `Overall: ${health.ok ? 'ALL SYSTEMS OPERATIONAL' : 'DEGRADED'}`,
+      `Website: https://mithran-automation.github.io/`,
+      `Backend: https://portfolio-yncd.onrender.com`,
+      `Sessions Hydrated: ${sessions.size} (${hydrated ? 'OK' : 'Skipped'})`,
+      `Gemini API: ${health.checks.gemini.ok ? 'OK' : 'FAIL'} (${health.checks.gemini.detail})`,
+      `Database Sync: ${health.checks.database.ok ? 'OK' : 'FAIL'} (${health.checks.database.detail})`,
+      `Telegram Bot: ${health.checks.telegram.ok ? 'OK' : 'FAIL'} (${health.checks.telegram.detail})`,
+      `Security Patch: Strict CORS + Security Headers + Rate Limit (${RATE_LIMIT_MAX_REQUESTS}/min) + Auto API Failure Notifier ACTIVE`
+    ].join('\n');
+    await sendTelegramSystemAlert('startup_status', 'MITHRAN AUTOMATIONS — SYSTEM STATUS', statusSummary, 5 * 60 * 1000);
+  }
 });
